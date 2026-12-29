@@ -1,4 +1,4 @@
-# 理想同学 · 滚滚果园
+# 滚动吧！理想同学
 
 **v1.2.0**　｜　5 个世界 · 40 个关卡 · 20 位同学 · 5 场首领战
 
@@ -8,7 +8,7 @@
 
 [**直接试玩**](https://never5and.github.io/rolling-orchard/)　·　[游玩手册与选关](https://never5and.github.io/rolling-orchard/guide.html)　·　[满员练习](https://never5and.github.io/rolling-orchard/index.html#practice)　·　[果园挑战场](https://never5and.github.io/rolling-orchard/index.html#challenge)
 
-<a href="https://never5and.github.io/rolling-orchard/"><img src="docs/play-qr.png" alt="扫码进入滚滚果园" width="180" height="180"></a>
+<a href="https://never5and.github.io/rolling-orchard/"><img src="docs/play-qr.png" alt="扫码试玩《滚动吧！理想同学》" width="180" height="180"></a>
 
 扫码即可游玩，手机建议横屏。想挑战最后一位首领，可以直接进入[月亮团长](https://never5and.github.io/rolling-orchard/index.html#boss5)。
 

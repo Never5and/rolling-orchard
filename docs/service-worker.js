@@ -1,5 +1,5 @@
 // Cache only this game's own public files under its actual deployment path.
-const scope=self.registration.scope,prefix='gggy/'+scope+'@',store=prefix+'c7a254ad736205';
+const scope=self.registration.scope,prefix='gggy/'+scope+'@',store=prefix+'97f2f749d21a84';
 const publicFiles=['index.html','guide.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png'];
 const pages=publicFiles.map(f=>new URL(f,scope).href);
 self.addEventListener('install',e=>{
