@@ -1,7 +1,7 @@
 {
   "name": "滚动吧！理想同学",
   "short_name": "滚动吧！理想同学",
-  "description": "倾斜世界，吃到成长果，带着毛茸茸的理想同学一起回家。",
+  "description": "倾斜起跳摘苹果，乘风分裂找宝物，带理想同学回到果屋一起合唱。",
   "id": "./",
   "scope": "./",
   "start_url": "./index.html",
@@ -35,6 +35,14 @@
     {
       "name": "选关地图",
       "url": "./index.html#map"
+    },
+    {
+      "name": "乘风练习",
+      "url": "./index.html#wind"
+    },
+    {
+      "name": "果屋合唱",
+      "url": "./index.html#concert"
     },
     {
       "name": "游玩说明",
