@@ -6,7 +6,13 @@
 
 ## 开始游戏
 
-在仓库页面点 **Code → Download ZIP**，解压后用浏览器打开 `docs/index.html` 即可游玩。打开 `docs/guide.html` 可以查看操作图解、直接选关或练习首领战。
+[**直接试玩**](https://never5and.github.io/rolling-orchard/)　·　[游玩手册与选关](https://never5and.github.io/rolling-orchard/guide.html)　·　[满员练习](https://never5and.github.io/rolling-orchard/index.html#practice)　·　[果园挑战场](https://never5and.github.io/rolling-orchard/index.html#challenge)
+
+<a href="https://never5and.github.io/rolling-orchard/"><img src="docs/play-qr.png" alt="扫码进入滚滚果园" width="180" height="180"></a>
+
+扫码即可游玩，手机建议横屏。想挑战最后一位首领，可以直接进入[月亮团长](https://never5and.github.io/rolling-orchard/index.html#boss5)。
+
+也可以[下载完整网页包](https://github.com/Never5and/rolling-orchard/archive/refs/heads/main.zip)，解压后用浏览器打开 `docs/index.html` 即可游玩。打开 `docs/guide.html` 可以查看操作图解、直接选关或练习首领战。
 
 ## 操作
 
