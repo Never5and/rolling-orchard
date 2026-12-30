@@ -10,7 +10,7 @@
 
 40 关的地形、岔路和收藏位置都重新设计过。试试在潮汐钟摆上借力荡出去，在冰湖转盘上等准时机起跳，或在倒悬山道贴着天花板找近路。
 
-[逐关看实景图鉴](https://never5and.github.io/rolling-orchard/guide.html#levels)，点图就能从对应的机关前开始看示范。退出示范后会保留冒险进度。想自己探索，可以先把收藏提示收起来。
+在[实景图鉴](https://never5and.github.io/rolling-orchard/guide.html#tour)里点图，可以从机关前开始看示范。想挑一条不同的路线，打开[地形对照](https://never5and.github.io/rolling-orchard/guide.html#compare)并排看各关的起伏、换层和道具分布。需要线索时再打开[收藏提示](https://never5and.github.io/rolling-orchard/guide.html#finds)。示范会保留冒险进度。
 
 | 关卡 | 路线图 | 操作示范 |
 | --- | --- | --- |
