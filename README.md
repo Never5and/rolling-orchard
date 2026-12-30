@@ -1,8 +1,22 @@
 # 滚动吧！理想同学
 
-**v1.3.0**　｜　5 个世界 · 40 个关卡 · 20 位同学 · 5 场首领战
+**v1.4.0**　｜　5 个世界 · 40 个关卡 · 20 位同学 · 5 场首领战
 
-按住右倾，从果树前起跳，摘下带翅膀的苹果。伙伴越多，大团子越软、越沉。遇见上升风就飞上天，在半空分裂，借蘑菇、云朵和风车换方向。回到果屋，大家会跳出来一起合唱。
+倾斜画面，跳起来摘苹果。伙伴越多，大团子越软、越沉。你可以从树冠翻过拱桥，也可以分开钻进树根。回到果屋，大家会跳出来一起合唱。
+
+**[开始冒险](https://never5and.github.io/rolling-orchard/)**　·　[读路线图](https://never5and.github.io/rolling-orchard/guide.html#stage1)　·　[听果屋合唱](https://never5and.github.io/rolling-orchard/index.html#concert)
+
+## 先看哪一关
+
+40 关重新设计了起伏、岔路、地标和收藏位置。点击示范可从对应的机关前开始看，退出后保留冒险进度。想自己探索，可以在路线图里先把收藏提示收起来。
+
+| 关卡 | 路线图 | 操作示范 |
+| --- | --- | --- |
+| 1-6 合唱小山丘 | [跳出一段音阶](https://never5and.github.io/rolling-orchard/guide.html#stage6) | [从低到高点亮音符](https://never5and.github.io/rolling-orchard/index.html#film6-4) |
+| 2-5 灯塔上的铃 | [五层灯塔](https://never5and.github.io/rolling-orchard/guide.html#stage13) | [跳上旋梯](https://never5and.github.io/rolling-orchard/index.html#film13-5) |
+| 3-1 枫叶号出发 | [乘列车过山](https://never5and.github.io/rolling-orchard/guide.html#stage17) | [赶上枫叶号](https://never5and.github.io/rolling-orchard/index.html#film17-3) |
+| 4-6 倒着走的山 | [翻上倒悬山道](https://never5and.github.io/rolling-orchard/guide.html#stage30) | [吸顶后反向跳](https://never5and.github.io/rolling-orchard/index.html#film30-5) |
+| 5-2 旋转木马 | [星空游乐园](https://never5and.github.io/rolling-orchard/guide.html#stage34) | [在高处脱离木马](https://never5and.github.io/rolling-orchard/index.html#film34-9) |
 
 ## PS5 与 Xbox 手柄
 
@@ -12,11 +26,11 @@
 
 ## 开始游戏
 
-[**直接试玩**](https://never5and.github.io/rolling-orchard/)　·　[游玩手册与选关](https://never5and.github.io/rolling-orchard/guide.html)　·　[满员练习](https://never5and.github.io/rolling-orchard/index.html#practice)　·　[果园挑战场](https://never5and.github.io/rolling-orchard/index.html#challenge)
+[操作图解](https://never5and.github.io/rolling-orchard/guide.html#controls)　·　[满员练习](https://never5and.github.io/rolling-orchard/index.html#practice)　·　[果园挑战场](https://never5and.github.io/rolling-orchard/index.html#challenge)
 
 <a href="https://never5and.github.io/rolling-orchard/"><img src="docs/play-qr.png" alt="扫码试玩《滚动吧！理想同学》" width="180" height="180"></a>
 
-[**乘风练习**](https://never5and.github.io/rolling-orchard/index.html#wind)　·　[**听五个世界的果屋合唱**](https://never5and.github.io/rolling-orchard/index.html#concert)
+[**乘风练习**](https://never5and.github.io/rolling-orchard/index.html#wind)　·　[**挑战高空马戏**](https://never5and.github.io/rolling-orchard/index.html#wind15)
 
 扫码即可游玩，手机建议横屏。想挑战最后一位首领，可以直接进入[月亮团长](https://never5and.github.io/rolling-orchard/index.html#boss5)。
 
@@ -25,8 +39,8 @@
 ## 乘风与合唱
 
 - 先滚一小段，靠近果实时起跳。空中保持倾斜才能摘到。每关有 19 颗成长果。
-- 8 种下落地形分布在 92 处悬崖。遇到上升风，大团子会自动分开，也可以在升空时提前轻点分裂。
-- 每关的 3 只啾啾和 1 枚布贴藏在高处或地下。留意发光的树叶、裂纹鼓面、金环和花架。
+- 16 种下落地形分布在 92 个换层出口，其中 43 处有上升风。遇到上升风，大团子会自动分开，也可以在升空时提前轻点分裂。
+- 每关有 3 只啾啾和 1 枚布贴。160 件收藏中，48 件在地下暗室、88 件在地标、24 件在高台或风环。
 - 小伙伴边走边唱，合体时发出长音。到家会自动分裂合唱，结算时可以重播。大连屏同时显示全队与特写。
 - 点击「挑战场」就能单独练习乘风或听合唱。首次点击后开启声音，可以在设置中调整「音效和童声」。
 
@@ -47,6 +61,6 @@
 
 ## 进度与离线游玩
 
-游戏将进度保存在当前浏览器中。暂停后回到首页，选择「继续冒险」即可恢复。更换浏览器、文件路径或站点后，进度可能无法互通。
+游戏将进度保存在当前浏览器中。暂停后回到首页，选择「继续冒险」即可恢复。从旧存档继续时会沿用原地形。重玩本关或重新选关即可进入新路线。更换浏览器、文件路径或站点后，进度可能无法互通。
 
 `docs/` 包含完整的网页游戏和手册，可以部署到静态网站。通过支持离线缓存的浏览器访问 HTTPS 站点时，首次打开请等待资源缓存完成，之后可断网游玩。

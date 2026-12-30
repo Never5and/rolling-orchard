@@ -1,14 +1,14 @@
 {
   "name": "滚动吧！理想同学",
   "short_name": "滚动吧！理想同学",
-  "description": "倾斜起跳摘苹果，乘风分裂找宝物，带理想同学回到果屋一起合唱。",
+  "description": "在五个世界的 40 关里，倾斜画面、摘苹果、乘风分裂，带大家回果屋合唱。",
   "id": "./",
   "scope": "./",
   "start_url": "./index.html",
   "lang": "zh-CN",
   "display": "fullscreen",
-  "background_color": "#71d9ee",
-  "theme_color": "#71d9ee",
+  "background_color": "#fff9e9",
+  "theme_color": "#fff9e9",
   "categories": [
     "games",
     "entertainment"
