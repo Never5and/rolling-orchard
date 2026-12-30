@@ -399,9 +399,16 @@ levels.addEventListener('click',event=>{
  const target=event.target.closest('[data-stage]');
  if(target)updateChapter(Number(target.dataset.stage))
 });
-const wanted=location.hash.match(/^#stage([1-9]|[1-3]\d|40)$/);
-chooseTrip(wanted?+wanted[1]:1);
-if(wanted)requestAnimationFrame(()=>document.getElementById('map').scrollIntoView({behavior:'instant'}));
+// Hash-only navigations keep the current document alive. Update the
+// illustration when opening another bookmark or using Back and Forward.
+function followChapter(first=false){
+ const wanted=location.hash.match(/^#stage([1-9]|[1-3]\d|40)$/);
+ if(!wanted){if(first)chooseTrip(1);return}
+ chooseTrip(+wanted[1]);
+ requestAnimationFrame(()=>document.getElementById('map').scrollIntoView({behavior:'instant'}));
+}
+followChapter(true);
+window.addEventListener('hashchange',()=>followChapter());
 
 </script>
 </body></html>
