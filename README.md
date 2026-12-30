@@ -4,6 +4,12 @@
 
 按住右倾，从果树前起跳，摘下带翅膀的苹果。伙伴越多，大团子越软、越沉。遇见上升风就飞上天，在半空分裂，借蘑菇、云朵和风车换方向。回到果屋，大家会跳出来一起合唱。
 
+## PS5 与 Xbox 手柄
+
+驻车后，在系统中连接 DualSense 或 Xbox 手柄，进入游戏按任意键。浏览器开放手柄输入后，游戏会自动切换按键提示。主菜单点手柄图标或同时按下两根摇杆可查看键位。
+
+左摇杆或肩键控制倾斜，× 或 A 跳跃，○ 或 B 短按分裂，长按合体。
+
 ## 开始游戏
 
 [**直接试玩**](https://never5and.github.io/rolling-orchard/)　·　[游玩手册与选关](https://never5and.github.io/rolling-orchard/guide.html)　·　[满员练习](https://never5and.github.io/rolling-orchard/index.html#practice)　·　[果园挑战场](https://never5and.github.io/rolling-orchard/index.html#challenge)

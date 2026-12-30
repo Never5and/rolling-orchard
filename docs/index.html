@@ -20,6 +20,551 @@ html,body{width:100%;height:100%;padding:0;margin:0;overflow:hidden;overscroll-b
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="滚动吧！理想同学">
+<script>
+(()=>{'use strict';
+const extraMark="<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"ls-menu-credit\" viewBox=\"0 0 334 64\" width=\"334\" height=\"64\" role=\"img\" focusable=\"false\" aria-label=\"抖音、小红书、视频号同名账号，拉少年下水\" pointer-events=\"none\">\n <title>抖音、小红书、视频号 · 拉少年下水</title>\n <!-- Note glyph from gilbarbara/logos. Xiaohongshu from Simple Icons. WeChat Channels from Remix Icon by Remix Design. -->\n <defs>\n  <linearGradient id=\"lsmc-brown\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#4a2617\" stop-opacity=\".93\"/><stop offset=\"1\" stop-color=\"#281109\" stop-opacity=\".92\"/>\n  </linearGradient>\n  <linearGradient id=\"lsmc-rim\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#ffe5ae\" stop-opacity=\".83\"/><stop offset=\"1\" stop-color=\"#e6a45e\" stop-opacity=\".62\"/>\n  </linearGradient>\n  <linearGradient id=\"lsmc-bar\" x2=\"0\" y2=\"1\">\n   <stop stop-color=\"#ffdb91\" stop-opacity=\"0\"/><stop offset=\".25\" stop-color=\"#ffdb91\"/><stop offset=\".75\" stop-color=\"#ffdb91\"/><stop offset=\"1\" stop-color=\"#ffdb91\" stop-opacity=\"0\"/>\n  </linearGradient>\n </defs>\n <rect x=\"1\" y=\"1\" width=\"332\" height=\"62\" rx=\"19\" fill=\"url(#lsmc-brown)\" stroke=\"url(#lsmc-rim)\" stroke-width=\"1.7\"/>\n <svg x=\"12\" y=\"10\" width=\"44\" height=\"44\" viewBox=\"0 0 384 384\" aria-hidden=\"true\" focusable=\"false\"><title>抖音</title><rect width=\"384\" height=\"384\" rx=\"92.16\" fill=\"#111217\"/><g transform=\"translate(64 47)\"><path fill=\"#FF004F\" d=\"M189.720224,104.421475 C208.398189,117.766281 231.279538,125.618095 255.992548,125.618095 L255.992548,78.0872726 C251.315611,78.0882654 246.650588,77.6008156 242.074913,76.6318726 L242.074913,114.045382 C217.363889,114.045382 194.485518,106.193568 175.80259,92.8497541 L175.80259,189.846306 C175.80259,238.368905 136.447224,277.701437 87.902784,277.701437 C69.7897057,277.701437 52.9543216,272.228299 38.9691786,262.841664 C54.9309256,279.153859 77.1908018,289.273158 101.81744,289.273158 C150.364858,289.273158 189.72221,249.940626 189.72221,201.416041 L189.72221,104.421475 L189.720224,104.421475 Z M206.889179,56.4687254 C197.343701,46.0456391 191.076347,32.5757434 189.720224,17.6842019 L189.720224,11.5707278 L176.531282,11.5707278 C179.851103,30.497877 191.174632,46.6681056 206.889179,56.4687254 L206.889179,56.4687254 Z M69.6735517,225.606854 C64.3403943,218.617757 61.4583846,210.068027 61.4712906,201.277053 C61.4712906,179.084685 79.472186,161.090739 101.680438,161.090739 C105.819294,161.089747 109.933331,161.723134 113.877603,162.974023 L113.877603,114.380938 C109.268175,113.749536 104.616057,113.481488 99.9659254,113.579773 L99.9659254,151.402303 C96.0186741,150.151413 91.9026521,149.516041 87.7628035,149.520012 C65.5545513,149.520012 47.5546487,167.511972 47.5546487,189.707318 C47.5546487,205.401018 56.552118,218.98806 69.6735517,225.606854 Z\"/><path fill=\"#fff\" d=\"M175.80259,92.8487613 C194.485518,106.192575 217.363889,114.044389 242.074913,114.044389 L242.074913,76.6308799 C228.281375,73.6942679 216.070311,66.4897401 206.889179,56.4687254 C191.173639,46.6671128 179.851103,30.4968842 176.531282,11.5707278 L141.8876,11.5707278 L141.8876,201.414056 C141.809172,223.545865 123.839052,241.466346 101.678453,241.466346 C88.6195635,241.466346 77.0180599,235.24466 69.6705734,225.606854 C56.5501325,218.98806 47.5526631,205.400025 47.5526631,189.708311 C47.5526631,167.51495 65.5525657,149.521004 87.760818,149.521004 C92.0158278,149.521004 96.1169583,150.183182 99.9639399,151.403295 L99.9639399,113.580765 C52.272289,114.565593 13.9166419,153.513923 13.9166419,201.415048 C13.9166419,225.326893 23.4680767,247.004014 38.9701714,262.842657 C52.9553144,272.228299 69.7906985,277.70243 87.9037768,277.70243 C136.449209,277.70243 175.803582,238.367912 175.803582,189.846306 L175.803582,92.8487613 L175.80259,92.8487613 Z\"/><path fill=\"#00F2EA\" d=\"M242.074913,76.6308799 L242.074913,66.5145593 C229.636505,66.5334219 217.442318,63.0517795 206.889179,56.4677326 C216.231139,66.6902795 228.532545,73.7389425 242.074913,76.6308799 Z M176.531282,11.5707278 C176.214589,9.76190185 175.971361,7.9411627 175.80259,6.11347418 L175.80259,0 L127.968973,0 L127.968973,189.845313 C127.89253,211.974144 109.923403,229.894625 87.760818,229.894625 C81.2542071,229.894625 75.1109499,228.350869 69.6705734,225.607847 C77.0180599,235.24466 88.6195635,241.465353 101.678453,241.465353 C123.837066,241.465353 141.810164,223.546857 141.8876,201.415048 L141.8876,11.5707278 L176.531282,11.5707278 Z M99.9659254,113.580765 L99.9659254,102.811203 C95.9690357,102.265179 91.9393845,101.991175 87.9047695,101.99315 C39.3553659,101.99315 0,141.326686 0,189.845313 C0,220.263769 15.4673478,247.071522 38.9711641,262.840672 C23.4690694,247.003021 13.9176347,225.324907 13.9176347,201.414056 C13.9176347,153.513923 52.272289,114.565593 99.9659254,113.580765 Z\"/></g></svg>\n <svg x=\"64\" y=\"10\" width=\"44\" height=\"44\" viewBox=\"0 0 28 28\" aria-hidden=\"true\" focusable=\"false\"><title>小红书</title><rect width=\"28\" height=\"28\" rx=\"6.72\" fill=\"#ff2442\"/><g transform=\"translate(2 2)\"><path fill=\"#fff\" d=\"M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z\"/></g></svg>\n <svg x=\"116\" y=\"10\" width=\"44\" height=\"44\" viewBox=\"0 0 28 28\" aria-hidden=\"true\" focusable=\"false\"><title>视频号</title><rect width=\"28\" height=\"28\" rx=\"6.72\" fill=\"#fff\"/><g transform=\"translate(2 2)\" stroke=\"#fa8612\" stroke-width=\".75\" stroke-linejoin=\"round\"><path fill=\"#fa8612\" d=\"M19.1937 3.18117C20.3555 2.71123 21.3487 3.16205 21.8663 4.45774C23.2592 7.94366 19.9988 21.1333 17.4407 21.1333C16.6131 21.1333 15.7836 20.4447 14.8173 19.2068C14.3818 18.6489 13.9272 17.9838 13.4597 17.2333C13.0858 16.6328 12.7182 16.0015 12.3651 15.3626L12.0001 14.6901L11.9825 14.722C11.5257 15.5772 11.0385 16.4327 10.5399 17.2333C10.0725 17.9838 9.61783 18.6489 9.18231 19.2068C8.21598 20.4447 7.38653 21.1333 6.55888 21.1333C4.00086 21.1333 0.740407 7.94366 2.13327 4.45778C2.6509 3.16204 3.64414 2.71123 4.80589 3.18117C5.6482 3.5219 6.57782 4.3366 7.61665 5.55703C8.23486 6.28331 8.88155 7.14336 9.54718 8.11022C10.2842 9.18072 11.0062 10.3255 11.6841 11.4699L12.0002 12.0085L12.3156 11.4699C12.8578 10.5544 13.4284 9.63861 14.0123 8.76083L14.4524 8.11022C15.1181 7.14336 15.7648 6.28331 16.383 5.55703C17.4218 4.3366 18.3514 3.5219 19.1937 3.18117ZM4.32415 4.35258C3.83357 4.15413 3.58079 4.26886 3.31915 4.92382C2.86195 6.06804 3.05394 8.9514 3.73172 12.1871L3.89027 12.9114L4.06441 13.6438C4.91993 17.1047 6.15077 19.8682 6.55888 19.8682C6.83822 19.8682 7.44795 19.362 8.17369 18.4323C8.57863 17.9136 9.00904 17.284 9.45462 16.5685C9.8163 15.9877 10.1733 15.3745 10.5167 14.7531L10.9319 13.9859L11.2802 13.315L10.916 12.6774L10.5842 12.1107C9.91996 10.9892 9.21275 9.86797 8.49374 8.82358C7.85084 7.88975 7.22921 7.06302 6.64196 6.37311C5.72617 5.29724 4.92611 4.59608 4.32415 4.35258ZM20.6804 4.92377C20.4188 4.26886 20.1661 4.15413 19.6755 4.35258C19.0735 4.59608 18.2735 5.29724 17.3577 6.37311C16.7704 7.06302 16.1488 7.88975 15.5059 8.82358C14.9307 9.6591 14.363 10.5438 13.8189 11.4384L13.2452 12.3998L12.7184 13.315L12.8991 13.6647L13.1443 14.1298C13.5889 14.9621 14.0628 15.7941 14.545 16.5685C14.9906 17.284 15.421 17.9136 15.8259 18.4323C16.5517 19.362 17.1614 19.8682 17.4407 19.8682C17.8488 19.8682 19.0797 17.1047 19.9352 13.6438L20.1094 12.9114C20.9137 9.3881 21.1715 6.1528 20.6804 4.92377Z\"/></g></svg>\n <rect x=\"173\" y=\"11\" width=\"1.6\" height=\"42\" fill=\"url(#lsmc-bar)\"/>\n <text x=\"253.5\" y=\"41.5\" text-anchor=\"middle\" fill=\"#fff4d4\" font-size=\"25.5\" font-weight=\"800\" font-family=\"PingFang SC,Microsoft YaHei UI,Microsoft YaHei,Noto Sans CJK SC,Noto Sans SC,sans-serif\" letter-spacing=\"1.2\">拉少年下水</text>\n</svg>\n",dockStyle=":host{\n all:initial;position:fixed;inset:0;z-index:2147483600;display:block;pointer-events:none;\n color:#eaf8ff;font:500 16px/1.5 \"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n text-align:left;letter-spacing:normal;-webkit-text-size-adjust:100%;color-scheme:dark\n}\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\n[hidden]{display:none!important}\nbutton,input{color:inherit;font:inherit;appearance:none;-webkit-appearance:none;margin:0;outline:none}\nbutton{background:none;border:none;padding:0;cursor:pointer;user-select:none;touch-action:manipulation}\nbutton svg,h2 svg{width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}\nbutton:active:not(:disabled){transform:translateY(1px);filter:brightness(.87)}\nbutton:disabled{opacity:.45;cursor:default}\n.tabs button:disabled{opacity:1;cursor:default}\nbutton:focus-visible,.onpad,input:focus-visible{outline:3px solid #ffdc82;outline-offset:3px}\n.dock{\n position:absolute;display:flex;align-items:stretch;pointer-events:auto;\n left:var(--x,50%);top:var(--y,7%);transform:translate(-50%,-50%);white-space:nowrap;\n background:linear-gradient(140deg,#0f2739f5,#081826ef);color:white;border:1px solid #c4f6ff62;border-radius:99px;\n font-size:clamp(13px,min(1.44vw,1.97vh),23px);font-weight:700;line-height:1.25;\n box-shadow:0 2px 10px #03121d35,inset 0 1px #ffffff0c\n}\n.dock button{display:flex;align-items:center;justify-content:center;gap:.43em;padding:0 .94em;min-height:2.58em;border-radius:inherit}\n.dock svg{width:1.38em;height:1.38em}\n.dock button+button{background:linear-gradient(130deg,#15546c,#15658b);box-shadow:inset 0 0 0 1px #7deeff67}\n.dock .paired{background:#0c5547;color:#b1ffdf}\n.dock button:focus-visible{outline-offset:1px}\n.dock .led{flex:none;width:.52em;height:.52em;border-radius:100%;background:#68f2a0;box-shadow:0 0 .6em #1dff82}\n.dock.solo{font-size:clamp(12px,min(1.35vw,1.89vh),20px)}\n.dock.small{font-size:clamp(11px,1.64vh,17px)}\n.dock.small button{padding:0 .76em}\n.dock.small svg{width:1.28em;height:1.28em}\n@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.23)}}\n.veil{position:absolute;inset:0;display:flex;align-items:safe center;justify-content:center;overflow:auto;\n pointer-events:auto;overscroll-behavior:contain;background:#000d10a8;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);\n padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}\n.card{--line:#325262;--cool:#9cb9c5;--edge:#57cbe2;\n position:relative;background:linear-gradient(150deg,#111c25fb,#071821 60%,#071a23);color:#eaf8ff;\n border:1.5px solid var(--line);border-radius:1.86em;box-shadow:0 1.8em 5.4em #0006;\n font-size:clamp(14px,min(2.12vh,2.57vw),26px);width:min(31.45em,100%);padding:1.85em 1.93em;line-height:1.5;\n flex-shrink:0;margin:auto;font-variant-numeric:tabular-nums;\n}\n.top{display:flex;align-items:center;justify-content:space-between;gap:10px}\nh2{font-size:1.46em;letter-spacing:.015em;font-weight:750;display:flex;align-items:center;gap:.36em;margin:0;line-height:1.35}\nh2 svg{width:1.08em;height:1.08em;stroke-width:1.8}\n#dismiss{background:#1a2b36;border:1px solid #3c5561;height:2.76em;width:2.76em;display:grid;place-items:center;border-radius:50%;flex:none}\n#dismiss svg{width:1.04em;height:1.04em;stroke-width:2.85}\np{color:var(--cool);margin:.8em 0 1.45em;line-height:1.62;font-weight:500}\n.tabs,.bottom{display:flex;align-items:stretch;gap:.78em}\n.tabs button,.bottom button,.linebtn{font-size:1.11em;font-weight:700;border:1.4px solid var(--line);border-radius:1em;min-height:3.32em;padding:.37em .58em;background:#14252e;color:#c0d6df}\n.tabs button{flex:1}\n.tabs [aria-pressed=true]{background:#184e5f;border-color:var(--edge);box-shadow:0 0 1.32em #39b8d733;color:white}\nlabel{display:flex;align-items:center;justify-content:space-between;gap:.38em;color:#9dbcce;font-size:.97em;margin:1.16em 0 .47em}\n#roll{display:flex;align-items:center;gap:.3em;min-height:1.8em;color:#80d7eb;border-radius:.4em;font-size:.93em}\n#code{display:block;width:100%;border-radius:.54em;text-align:center;font-family:\"Arial Black\",\"Segoe UI\",Arial,sans-serif;font-size:2.18em;font-weight:900;letter-spacing:.31em;padding:0 0 0 .31em;background:#04121c;color:white;border:1.4px solid #345363;line-height:1.15;height:1.97em;pointer-events:auto;caret-color:#4ed7ef;user-select:text}\n#code::placeholder{color:#5a7889}\n#code:focus{border-color:#58d6f4}\n#code::selection{background:#23567d}\n#status,.notice{display:flex;align-items:center;justify-content:center;gap:.46em;text-align:center;color:#b0d6e7;background:#132b38;border:1px solid #315262;border-radius:1em;margin:1.27em 0;min-height:3.29em;padding:.58em .7em;line-height:1.42}\n#status[data-kind=good]{border-color:#298b76;color:#9cfbde;background:#0b3d3a}\n#status[data-kind=good]::after{content:'';display:block;width:.75em;height:.75em;border-radius:50%;background:linear-gradient(#5afa59,#13b745);box-shadow:0 0 .55em #52ed8d55;flex:none}\n#status[data-kind=bad]{color:#ffd2bd;border-color:#9e674e;background:#432a27}\n#status[data-kind=wait]::before{content:'';height:.88em;width:.88em;flex:none;border:.13em solid #66919a;border-top-color:#abf5ff;border-radius:50%;animation:spin .9s linear infinite}\n@keyframes spin{to{transform:rotate(360deg)}}\n.bottom button.main,.linebtn{color:white;flex:1;background:linear-gradient(125deg,#1da8bf,#3174e2);border-color:#72c9f2}\n.bottom button.exit{color:#ffdad9;background:#42262e;border-color:#a15356;min-width:4.6em;font-weight:550}\n#keys{margin-top:1em;display:grid;gap:.48em;grid-template-columns:repeat(4,1fr)}\n#keys button{border-radius:.68em;background:#1e3949;min-height:2.25em;font-size:1.22em;font-weight:700;border:1px solid #355468}\n#keys .ok{background:#136376}\n#keys .del{display:grid;place-items:center}\n.inline{display:flex;align-items:center;gap:.4em}\n#guide .tabs{margin:1em 0}\n#guide .tabs button{min-height:2.63em}\n#guide .notice{margin:1em 0;color:#9ff4e3;background:#0b3332;border-color:#266458;text-align:left;justify-content:flex-start}\n#guide .notice.off{color:#adccdb;background:#132b38;border-color:#315262}\n#guide h3{margin:1.12em 0 .47em;font-size:1.07em}\n#map{display:grid;gap:.24em}\n#map div{display:flex;align-items:center;justify-content:space-between;padding:.34em 0;gap:.52em;border-bottom:1px solid #a8d6dc18}\n#map div:last-child{border-bottom:none}\n#map span{color:#c2d8e1;text-align:right;font-size:.97em}\n#map b{display:block;font-weight:710;color:#fff;padding:.11em .55em;min-width:2.1em;text-align:center;white-space:nowrap;border-radius:.48em;background:#1f3947;box-shadow:inset 0 -2px #304c5d}\n#map .lit{color:#06161c;background:#75ffe3}\n#guide p{font-size:.91em;margin:1.06em 0 .38em}\n#guide .bottom{margin-top:1.12em}\n#toast{position:absolute;left:50%;bottom:max(5%,env(safe-area-inset-bottom));transform:translateX(-50%);padding:.74em 1.13em;font-size:clamp(14px,2.12vh,26px);color:white;background:#081a27f5;box-shadow:0 4px 20px #0003;border:1px solid #458391;border-radius:.88em;max-width:84%;text-align:center;pointer-events:none}\n.mark{position:absolute;left:3.25%;top:3%;width:min(34vh,26vw);height:auto;pointer-events:none;user-select:none}\n.mark svg{display:block;width:100%;height:auto}\n.aim{position:absolute;left:0;top:0;width:clamp(24px,4vh,46px);aspect-ratio:1;pointer-events:none;border-radius:50%;border:2.5px solid white;box-shadow:0 0 0 2px #0d3147,0 2px 12px #002b4873;background:#1598dc52;transform:translate(-50%,-50%)}\n.aim+ .aim{background:#f78c2550}\n.aim::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24%;height:24%;border-radius:50%;background:white;box-shadow:0 0 3px #092135}\n.aim.down{background:#16c783b8}\n@media(min-aspect-ratio:5/2){.veil{padding-right:51%}.veil.right{padding-right:1%;padding-left:51%}.card{font-size:clamp(14px,min(2.15vh,1.44vw),30px)}}\n@media(max-height:565px){.card{font-size:clamp(12px,2.63vh,15px);padding:1.15em 1.36em;border-radius:1.62em}.tabs button,.bottom button{min-height:2.98em}.card p{margin:.42em 0 .85em}label{margin-top:.58em}#status{margin:.82em 0}#keys{margin:.6em 0}#code{height:1.62em}.dock{font-size:clamp(11px,2.78vh,15px)}.dock button{padding:0 .74em}}\n@media(max-width:590px){.dock{font-size:12px}.dock button{padding:0 .6em;min-height:2.68em}.card{padding:1.48em 1.27em;border-radius:1.62em}.tabs button,.bottom button{min-height:3.15em}}\n@media(max-height:420px){.card{padding:.84em 1.08em;font-size:12px}.veil{padding-block:6px}.card p{line-height:1.42}.tabs button,.bottom button{min-height:2.8em}#status{min-height:2.7em}#dismiss{height:2.4em;width:2.4em}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n";
+// Convert common native HID layouts to the same physical positions as
+// W3C Standard Gamepad. Native standard mappings always win over heuristics.
+const PAD_NAMES={
+ ps:['×','○','□','△','L1','R1','L2','R2','创建','选项','L3','R3','↑','↓','←','→','PS'],
+ xb:['A','B','X','Y','LB','RB','LT','RT','视图','菜单','LS','RS','↑','↓','←','→','Xbox']
+};
+const padNumber=v=>Number.isFinite(v)?v:0;
+const limit=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+function physical(p){
+ const id=String(p.id||''),xbox=/xbox|xinput|microsoft|045e|vendor[:= ]+1118\b/i.test(id);
+ const sony=!xbox&&/dual\s?sense|dualshock|playstation|sony|054c|vendor[:= ]+1356\b|ps[45]\b|wireless controller/i.test(id);
+ const axes=Array.from(p.axes||[],n=>Number.isFinite(n)?n:0),b=p.buttons||[];
+ const unbound=p.mapping!=='standard';
+ const sonyHid=unbound&&sony&&axes.length>=6&&(axes.length>=10||b.length<17);
+ const xboxHid=unbound&&xbox&&axes.length>=6&&b.length<=13;
+ const map=sonyHid?[1,2,0,3,4,5,6,7,8,9,10,11,14,15,16,17,12]:
+    xboxHid?[0,1,2,3,4,5,-1,-1,6,7,9,10,11,12,13,14,8]:null;
+ const val=Array.from({length:17},(_,k)=>{
+   const t=b[map?map[k]:k];
+   return limit(typeof t==='number'?padNumber(t):padNumber(t?.value)||(t?.pressed?1:0),0,1)
+ });
+ const a=i=>limit(padNumber(axes[i]),-1,1);
+ const stick=[a(0),a(1),a(xboxHid?3:2),a(sonyHid?5:xboxHid?4:3)];
+ if(sonyHid||xboxHid){
+   if(axes.length>=10){
+     const h=Math.round((axes[9]+1)*3.5);
+     for(let i=0;i<4;i++)val[[12,15,13,14][i]]=+(h>=0&&h<8&&[0,1,7].includes((8+h-i*2)%8))
+   }else if(axes.length>=8){
+     [val[12],val[13],val[14],val[15]]=[-a(7),a(7),-a(6),a(6)].map(v=>Math.max(0,v))
+   }
+   // A centred axis is also reported by some Android drivers at rest.
+   for(const [j,v] of [[6,a(sonyHid?3:2)],[7,a(sonyHid?4:5)]]){
+     val[j]=Math.max(val[j],v===0&&val[j]===0?0:(v+1)/2)
+   }
+ }
+ const style=sony?'ps':'xb';
+ return {id,index:p.index,style,label:sony?'PS5':xbox?'Xbox':'通用',names:PAD_NAMES[style],axes:stick,
+  buttons:val.map(v=>({value:v,pressed:v>.52,touched:v>.08})),connected:true,mapping:'standard',timestamp:p.timestamp||0}
+}
+function scan(){
+ try{
+  const all=Array.from(navigator.getGamepads?.()||[]);
+  return all.filter(p=>p&&p.connected!==false&&p.buttons?.length>=4).map(physical)
+ }catch{return []}
+}
+function radial(x,y,threshold=.16){
+ const d=Math.hypot(x,y);
+ if(!Number.isFinite(d)||d<=threshold)return [0,0];
+ const f=limit((d-threshold)/(1-threshold),0,1)/d;
+ return [x*f,y*f]
+}
+const globalKeys=new Map();
+function keySignal(code,on){
+ if(!code)return;
+ const k=code.replace(/^Key/,'').replace(/^Digit/,'');
+ document.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code,key:code==='Space'?' ':k.length===1?k.toLowerCase():k,bubbles:true,cancelable:true,composed:true}))
+}
+function holdKeys(slot,codes){
+ const next=new Set(codes.filter(Boolean)),prev=slot.keys||new Set();
+ for(const k of prev)if(!next.has(k)){
+   const count=globalKeys.get(k)||1;
+   if(count===1){globalKeys.delete(k);keySignal(k,false)}
+   else globalKeys.set(k,count-1)
+ }
+ for(const k of next)if(!prev.has(k)){
+   const count=globalKeys.get(k)||0;
+   globalKeys.set(k,count+1);if(!count)keySignal(k,true)
+ }
+ slot.keys=next
+}
+function padButtons(slot,p,dt,now){
+ const [x,y]=radial(p.axes[0],p.axes[1]),[rx,ry]=radial(p.axes[2],p.axes[3]);
+ const old=slot.b||[],b=p.buttons.map((t,i)=>t.value>(old[i]?.34:.51));
+ [-p.axes[1],p.axes[1],-p.axes[0],p.axes[0]].forEach((n,i)=>{if(n>(old[12+i]?.31:.51))b[12+i]=true});
+ const hit=j=>b[j]&&!old[j],held=j=>!!b[j],up=j=>!b[j]&&old[j];
+ const dir=[12,13,14,15].find(j=>hit(j))??[12,13,14,15].find(j=>held(j));
+ let nav=-1;
+ if(dir===undefined)slot.dir=null;
+ else if(dir!==slot.dir||now>=slot.again){
+   nav=dir-12;slot.again=now+(dir===slot.dir?135:405);slot.dir=dir
+ }
+ slot.b=b;slot.pad=p;
+ const active=b.some((v,j)=>v&&!old[j])||Math.max(Math.abs(x),Math.abs(y),Math.abs(rx),Math.abs(ry))>.17;
+ const key=(k)=>{keySignal(k,true);keySignal(k,false)};
+ return {p,slot,dt,now,b,nav,hit,held,up,active,x,y,rx,ry,who:slot.side,
+    key,hold:codes=>holdKeys(slot,codes),face:i=>p.names[i],value:i=>p.buttons[i]?.value||0}
+}
+function canFocus(b){
+ if(!b||b.disabled||b.closest('[hidden],[inert],[aria-hidden=true]')||b.getAttribute('aria-disabled')==='true'||!b.getClientRects().length)return false;
+ const cs=getComputedStyle(b),r=b.getBoundingClientRect();
+ return r.width>1&&r.height>1&&cs.visibility!=='hidden'&&cs.display!=='none'&&cs.pointerEvents!=='none'&&+cs.opacity!==0
+}
+function nearest(items,from,direction,center=b=>{
+ const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]
+}){
+ if(direction<0||!from)return from||items[0];
+ const [x,y]=center(from),[dx,dy]=[[0,-1],[0,1],[-1,0],[1,0]][direction];
+ let best=Infinity,target=null;
+ for(const item of items){
+   if(item===from)continue;
+   const [u,v]=center(item),ahead=(u-x)*dx+(v-y)*dy,offset=Math.abs((u-x)*dy-(v-y)*dx);
+   if(ahead<3)continue;
+   const d=ahead+offset*(1.45+Math.min(offset/ahead,3)*.8);
+   if(d<best){best=d;target=item}
+ }
+ return target||from
+}
+function unmark(slot){slot.focus?.classList.remove('car-pad-focus');slot.focus=null}
+function navDOM(c,root=document,initial='',back=null,selector='button,a[href],input[type=range],[role=button]'){
+ if(!root)return false;
+ const {slot,nav,hit}=c;
+ if(hit(1)&&back){unmark(slot);back();return true}
+ if(nav<0&&!hit(0)&&!hit(4)&&!hit(5))return false;
+ const buttons=Array.from(root.querySelectorAll(selector)).filter(canFocus);
+ if(!buttons.length)return false;
+ let current=buttons.includes(slot.focus)?slot.focus:initial&&buttons.find(b=>b.matches(initial))||buttons[0];
+ if(current.type==='range'&&nav>=2&&current===slot.focus){
+  if(nav===2)current.stepDown();else current.stepUp();
+  current.dispatchEvent(new Event('input',{bubbles:true}));return true
+ }
+ if(nav>=0)current=nearest(buttons,current,nav);
+ if(hit(4)||hit(5))current=buttons[(buttons.indexOf(current)+(hit(4)?-1:1)+buttons.length)%buttons.length];
+ unmark(slot);slot.focus=current;current.classList.add('car-pad-focus');
+ current.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+ if(hit(0)){unmark(slot);current.click()}
+ return true
+}
+function pointer(target,kind,id,x,y){
+ if(!target)return;
+ target.dispatchEvent(new PointerEvent('pointer'+kind,{pointerId:id,pointerType:'touch',isPrimary:true,buttons:kind==='up'||kind==='cancel'?0:1,button:0,pressure:.5,clientX:x,clientY:y,bubbles:true,cancelable:true,composed:true}))
+}
+
+
+const icons={
+ pad:'<path d="M7.2 6h9.6c2 0 3 1.4 3.6 3.4l1.6 7a2.5 2.5 0 0 1-4.3 2.2L15.2 16H8.8l-2.5 2.6A2.5 2.5 0 0 1 2 16.4l1.6-7C4.2 7.4 5.2 6 7.2 6Z"/><path d="M6 11h4M8 9v4M15.4 12.2h.2M18 9.8h.2"/>',
+ link:'<path d="m10.6 13.4 2.8-2.8M8.8 8.6 6.6 10.8l-2.5 2.5a5 5 0 0 0 7 7l3.9-3.9a5 5 0 0 0 0-7M15.2 15.4l2.2-2.2 2.5-2.5a5 5 0 0 0-7-7L9 7.6a5 5 0 0 0 0 7"/>',
+ close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ reroll:'<path d="M3 11A9 9 0 1 1 6 19M3 4v7h7"/>',
+ del:'<path d="M8 5h13v14H8l-6-7zM12 9l6 6m0-6-6 6"/>',
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>';
+const slots=new Map();
+let app=null,host,root,mask,pairView,guideView,dock,toastTimer=0,modal='',socket=null,playing=false,seating=0,style='xb',primary=null;
+let before=null,activePads=[],blocked=false,losingFocus=false,helpKey='',renderKey='',lastCode='',lastT=0,lastScan=-999,updating=false,deviceIssue=false;
+const el=k=>root.getElementById(k);
+const pressed=(b,on)=>b.setAttribute('aria-pressed',String(!!on));
+const room=()=>typeof app?.room==='function'?app.room():app?.room;
+const ready=()=>!!app&&(!app.ready||app.ready());
+const side=()=>playing?socket.seat:-1;
+const nameOf=p=>p.style==='ps'?'PS5 · DualSense':p.label==='Xbox'?'Xbox':'通用手柄';
+const currentStyle=()=>primary?.style||'xb';
+function toast(message,duration=2440){
+ if(!root)return;
+ el('toast').textContent=message;el('toast').hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(root)el('toast').hidden=true},duration)
+}
+function attachUI(){
+ if(root||!document.body||!app)return;
+ host=document.createElement('car-arcade');
+ root=host.attachShadow({mode:'open'});
+ root.innerHTML='<style>'+dockStyle+'</style>'+
+   '<div id="credit" hidden class="mark">'+extraMark+'</div>'+
+   '<div class="dock" id="dock" hidden><button id="pad" aria-label="手柄操作">'+icon('pad')+'<span id="device">手柄</span></button><button id="dual" aria-label="双屏联机">'+icon('link')+'<span id="pairTitle">双屏联机</span></button></div>'+
+   '<div class="veil" id="veil" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">'+
+   '<div class="top"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="关闭">'+icon('close')+'</button></div>'+
+   '<section id="pair" hidden><p id="copy">两块屏幕打开同一款游戏，分别选择左屏和右屏，输入相同的 4 位投屏码。请先安全驻车。</p>'+
+   '<div class="tabs" role="group" aria-label="选择本屏"><button id="left">左屏（主屏）</button><button id="right">右屏（副屏）</button></div>'+
+   '<label for="code">4 位投屏码<button type="button" id="roll">'+icon('reroll')+' 换一个</button></label>'+
+   '<input id="code" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" spellcheck="false" maxlength="4" placeholder="0000" aria-label="4 位投屏码" pattern="[0-9]{4}" />'+
+   '<div id="keys" hidden>'+[1,2,3,4,5,6,7,8,9,0].map(k=>'<button data-num="'+k+'">'+k+'</button>').join('')+'<button class="del" aria-label="退格" id="erase">'+icon('del')+'</button><button class="ok" id="digitsOK">完成</button></div>'+
+   '<div id="status" role="status" aria-live="polite"></div><div class="bottom"><button class="main" id="connect">开始配对联动</button><button class="exit" id="cut" disabled>断开</button></div></section>'+
+   '<section id="guide" hidden><div class="notice" id="detected" aria-live="polite"></div>'+
+   '<div class="tabs" role="group" aria-label="按键示意"><button id="ps">PS5</button><button id="xb">Xbox</button></div>'+
+   '<h3 id="gameTitle"></h3><div id="map"></div><p id="instructions"></p><div class="bottom"><button class="main" id="done">返回游戏</button><button id="pairShortcut">双屏联机</button></div></section>'+
+   '</div></div><div class="aim" id="aim0" hidden></div><div class="aim" id="aim1" hidden></div><div id="toast" role="status" hidden></div>';
+ document.body.append(host);mask=el('veil');dock=el('dock');pairView=el('pair');guideView=el('guide');
+ const focusCSS=document.createElement('style');
+ focusCSS.textContent='.car-pad-focus{outline:3.5px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 7px #0780cc,0 0 16px 7px #51dbff90!important;z-index:40!important}car-arcade{display:block!important;position:fixed!important;inset:0!important;z-index:2147483600!important;pointer-events:none!important}';
+ document.head.append(focusCSS);
+ for(const t of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','click','wheel','contextmenu']){
+   root.addEventListener(t,e=>e.stopPropagation(),{passive:true})
+ }
+ el('pad').onclick=()=>open('help');
+ el('dual').onclick=el('pairShortcut').onclick=()=>open('pair');
+ el('dismiss').onclick=el('done').onclick=dismiss;
+ mask.onclick=e=>{if(e.target===mask)dismiss()};
+ el('left').onclick=()=>pick(0);
+ el('right').onclick=()=>pick(1);
+ el('ps').onclick=el('xb').onclick=e=>{style=e.currentTarget.id;guide()};
+ el('roll').onclick=()=>{el('code').value=generate();hideKeys();status('把这个投屏码输入右屏')};
+ el('connect').onclick=connect;
+ el('cut').onclick=()=>terminate('已断开，可重新配对。',false);
+ const code=el('code');
+ code.oninput=()=>{
+   code.value=code.value.replace(/[０-９]/g,m=>String.fromCharCode(m.charCodeAt(0)-65248)).replace(/[^0-9]/g,'').slice(0,4);
+   if(code.value.length===4){hideKeys();focusButton(el('connect'))}
+ };
+ code.onclick=()=>{if(!socket){if(code.value.length===4)code.select();showKeys(false)}};
+ el('keys').onclick=e=>{
+   const b=e.target.closest('button');
+   if(!b||socket)return;
+   if(b.id==='digitsOK'){hideKeys();focusButton(el('connect'));return}
+   if(b.id==='erase')code.value=code.value.slice(0,-1);
+   else code.value=(code.value.length>=4?'':code.value)+b.dataset.num;
+   code.oninput()
+ };
+ renderDock()
+}
+function generate(){
+ const a=new Uint16Array(1);
+ do{crypto.getRandomValues(a)}while(a[0]>=60000||String(a[0]%10000).padStart(4,'0')===lastCode);
+ return lastCode=String(a[0]%10000).padStart(4,'0')
+}
+function showKeys(usePad){
+ if(socket)return;
+ el('keys').hidden=false;
+ if(usePad)focusButton(el('keys').firstElementChild,true);
+ el('keys').scrollIntoView({block:'nearest'})
+}
+function hideKeys(){el('keys').hidden=true}
+function focusButton(btn,pad=false){
+ root.querySelectorAll('.onpad').forEach(b=>b.classList.remove('onpad'));
+ if(!btn||btn.disabled||btn.hidden)return;
+ if(pad)btn.classList.add('onpad');
+ try{btn.focus({preventScroll:true})}catch{btn.focus()}
+ if(pad)btn.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function guide(){
+ const a=app.guide?.()||{},keyboard=PAD_NAMES[style],name=activePads.map((p,i)=>(playing?(side()?'右屏':'左屏'):'P'+(i+1))+' · '+nameOf(p)).join('　');
+ const detected=el('detected');
+ detected.textContent=name||(deviceIssue?'当前浏览器未开放手柄输入，请用 HTTPS 或本机启动页。':'连接手柄后按任意键，游戏会自动切换按键提示。');
+ detected.classList.toggle('off',!name);
+ pressed(el('ps'),style==='ps');pressed(el('xb'),style==='xb');
+ el('gameTitle').textContent=a.title||document.title.split('·')[0].trim();
+ el('map').replaceChildren();
+ for(const [buttons,tip] of a.rows||[]){
+   const line=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');
+   if(typeof buttons==='string')b.textContent=buttons;
+   else{
+     const nums=[].concat(buttons);
+     b.textContent=nums.map(k=>keyboard[k]).join(' / ');b.dataset.nums=nums.join(',')
+   }
+   t.textContent=tip;line.append(b,t);el('map').append(line)
+ }
+ el('instructions').textContent=(a.note||'方向键选择，'+keyboard[0]+' 确认，'+keyboard[1]+' 返回。')+(room()?'　菜单按住 '+keyboard[8]+' 再按 '+keyboard[9]+' 打开双屏联机。':'');
+ el('pairShortcut').hidden=!room()||(!playing&&!app.home());
+ helpKey=name+style
+}
+function illuminate(){
+ const p=primary;if(!p)return;
+ for(const b of el('map').querySelectorAll('[data-nums]')){
+   const on=b.dataset.nums.split(',').some(i=>p.buttons[i]?.pressed);
+   if(b.classList.contains('lit')!==on)b.classList.toggle('lit',on)
+ }
+}
+function status(msg,kind=''){
+ if(!root)return;
+ const v=el('status');v.dataset.kind=kind;v.textContent=msg
+}
+function pick(n){
+ if(socket)return;
+ seating=n;pressed(el('left'),!n);pressed(el('right'),n);
+ const code=el('code');if(n===1&&code.value===lastCode)code.value='';
+ if(!n&&!code.value)code.value=generate();
+ el('roll').hidden=!!n||!!socket;hideKeys();
+ status(n?'请输入左屏显示的投屏码':'把这个投屏码输入右屏');
+ mask.classList.toggle('right',!!n)
+}
+function syncPair(){
+ const joined=socket?.active;
+ for(const id of ['left','right','roll'])el(id).disabled=!!socket;
+ el('roll').hidden=!!seating||!!socket;
+ el('code').readOnly=!!socket;el('cut').disabled=!socket;
+ el('connect').textContent=playing?'返回游戏':joined?'进入双屏游戏':socket?'正在配对…':'开始配对联动';
+ el('connect').disabled=!!socket&&!joined;
+ if(joined){
+   status('双屏已联动 · '+(seating?'右':'左')+'屏（'+socket.path+' · '+socket.code+'）','good')
+ }
+}
+function connect(){
+ if(playing)return dismiss();
+ if(socket){if(socket.active)socket.begin();return}
+ let code=el('code').value;
+ if(!/^\d{4}$/.test(code)){
+   status('请先输入完整的 4 位投屏码。','bad');showKeys(true);return
+ }
+ const game=room();
+ if(!game||!app.home()){status('请先回到游戏主菜单。','bad');return}
+ hideKeys();app.unlock?.();status('正在配对…','wait');
+ socket=joinScreens(game,code,seating,s=>status(s,'wait'),ch=>{
+    if(ch!==socket)return;
+    syncPair();focusButton(el('connect'));
+    ch.onbegin=()=>{
+      if(playing||ch!==socket)return;
+      playing=true;closeModal();
+      try{
+        const result=app.join(ch);
+        if(result?.catch)result.catch(e=>{console.error(e);terminate('未能载入双屏游戏，请重新配对。',true)});
+        toast((seating?'右屏 · P2':'左屏 · P1')+'　'+ch.path+'　'+ch.code,1900)
+      }catch(e){console.error(e);terminate('双屏未能启动，请重新配对。',true)}
+      renderDock()
+    }
+ },msg=>terminate(msg,true));
+ syncPair();focusButton(el('cut'))
+}
+function terminate(msg='已断开',bad=false){
+ const wasPlaying=playing,old=socket;
+ socket=null;playing=false;old?.close();blocked=true;
+ releaseAll();
+ if(wasPlaying)app.leave?.();
+ if(root){
+   syncPair();status(msg,bad?'bad':'');
+   if(!modal&&bad)open('pair',true);else if(!modal)toast(msg);
+   renderDock()
+ }
+}
+function open(kind,keep=false){
+ if(!root||!ready())return;
+ if(kind==='pair'&&(!room()||!playing&&!app.home()))return;
+ if(!modal){
+   before=document.activeElement;
+   releaseAll();blocked=true;
+   app.onOpen?.();
+ }
+ modal=kind;mask.hidden=false;el('toast').hidden=true;
+ dock.hidden=true;
+ pairView.hidden=kind!=='pair';guideView.hidden=!pairView.hidden;
+ mask.classList.toggle('right',playing&&seating===1);
+ if(kind==='pair'){
+   el('modalTitle').innerHTML=icon('link')+'双屏联动配对';
+   if(!socket&&!keep){el('code').value='';pick(0)}
+   hideKeys();syncPair();focusButton(el('connect').disabled?el('cut'):el('connect'));
+ }else{
+   el('modalTitle').innerHTML=icon('pad')+'手柄操作';
+   style=currentStyle();guide();focusButton(el('done'))
+ }
+ mask.scrollTop=0
+}
+function closeModal(){
+ if(!modal)return;
+ modal='';mask.hidden=true;blocked=true;hideKeys();renderKey='';
+ if(before?.isConnected&&before!==host)try{before.focus({preventScroll:true})}catch{}
+ before=null;app.onClose?.();renderDock()
+}
+function dismiss(){
+ if(!playing&&socket){socket.close();socket=null;syncPair()}
+ closeModal()
+}
+function menuButtons(){return Array.from(mask.querySelectorAll('button,input')).filter(b=>canFocus(b)&&!b.readOnly)}
+function modalPad(c){
+ const {hit,nav}=c;
+ const btn=root.activeElement;
+ if(hit(1)||hit(9)){
+   if(!el('keys').hidden){hideKeys();focusButton(el('code'),true)}
+   else dismiss();return
+ }
+ if(modal==='pair'&&!socket&&(hit(4)||hit(5))){pick(+hit(5));focusButton(el(seating?'right':'left'),true);return}
+ if(modal==='pair'&&hit(2)&&!socket){showKeys(true);return}
+ if(modal==='pair'&&hit(3)&&!socket&&!seating){el('roll').click();return}
+ if(nav>=0){
+   const a=menuButtons();
+   const go=nearest(a,a.includes(btn)?btn:a[0],nav);
+   focusButton(go,true);return
+ }
+ if(hit(0)){
+   if(btn===el('code'))showKeys(true);
+   else if(btn?.click)btn.click();
+   else el(modal==='pair'?'connect':'done').click()
+ }
+}
+function onKey(e){
+ if(!modal)return;
+ e.stopImmediatePropagation();
+ if(e.type==='keyup')return;
+ if(e.key==='Escape'){e.preventDefault();dismiss()}
+ else if(e.key==='Enter'&&root.activeElement===el('code')){e.preventDefault();connect()}
+ else if(e.key==='Tab'){
+   const items=menuButtons(),i=items.indexOf(root.activeElement);
+   e.preventDefault();focusButton(items[(i+(e.shiftKey?-1:1)+items.length)%items.length])
+ }
+}
+function renderDock(){
+ if(!root)return;
+ const atHome=ready()&&app.home(),visible=!!(atHome||ready()&&app.paused?.());
+ const key=[visible,atHome,modal,playing,seating,primary?.label,activePads[0]?.label,activePads[1]?.label,innerWidth,innerHeight,room(),app.layoutKey?.()].join(':');
+ if(key===renderKey)return;renderKey=key;
+ el('credit').hidden=!extraMark||!atHome||!!modal;
+ dock.hidden=!!modal||!visible||app.noDock;
+ if(dock.hidden)return;
+ const pair=!!room()&&(atHome||playing);
+ el('dual').hidden=!pair;dock.classList.toggle('solo',!pair);
+ el('pairTitle').textContent=playing?(side()?'右屏':'左屏')+' · '+socket.code:'双屏联机';
+ el('dual').classList.toggle('paired',playing);
+ el('device').textContent=activePads.length>1&&!playing?
+   (activePads[0].label===activePads[1].label?activePads[0].label+' ×2':activePads.map(p=>p.label).join(' + ')):
+   primary?.label||'手柄';
+ const w=innerWidth,h=innerHeight;
+ const [x=50,y=7,small=false]=app.place?.(w/h,w,h,playing)||[];
+ dock.classList.toggle('small',small);
+ if(extraMark&&app.mark)app.mark(el('credit'),w,h);
+ dock.style.setProperty('--x',limit(w*x/100,dock.offsetWidth*.5+6,w-dock.offsetWidth*.5-6)+'px');
+ dock.style.setProperty('--y',limit(h*y/100,dock.offsetHeight*.5+4,h-dock.offsetHeight*.5-4)+'px')
+}
+
+function aimCursor(slot,x,y,down=false){
+ let node=el('aim'+slot.side);
+ if(!node&&x!==null){
+   node=el('aim0').cloneNode(false);node.id='aim'+slot.side;node.style.borderColor='#ffda74';root.append(node)
+ }
+ if(!node)return;
+ if(x===null){node.hidden=true;return}
+ node.hidden=false;node.style.left=x+'px';node.style.top=y+'px';node.classList.toggle('down',!!down)
+}
+function clearOne(slot){
+ holdKeys(slot,[]);unmark(slot);
+ if(root){aimCursor(slot,null);aimCursor({side:slot.side+2},null)}
+ app?.release?.(slot);
+ slot.b=[];slot.dir=null;slot.extra={}
+}
+function releaseAll(){for(const s of slots.values())clearOne(s)}
+function resetNative(){
+ activePads=[];primary=null;
+ releaseAll();app?.unfocus?.()
+}
+function blur(){
+ if(!app||losingFocus)return;
+ losingFocus=true;blocked=true;resetNative()
+}
+function focus(){losingFocus=false;lastScan=-1000}
+let openOnStart=new URLSearchParams(location.search).get('pair')==='1';
+function nextFrame(now){
+ requestAnimationFrame(nextFrame);
+ if(!app||!root||updating)return;
+ if(document.hidden)return;
+ updating=true;
+ try{
+   const dt=limit((now-lastT)*.001,.001,.059);lastT=now;
+   renderDock();
+   if(openOnStart&&room()&&ready()&&app.home()){
+     openOnStart=false;
+     if(!socket&&!modal)open('pair')
+   }
+   if(losingFocus||(!slots.size&&now-lastScan<185))return;
+   lastScan=now;
+   const all=scan();
+   // A shared pair of windows may see both devices. An independent car
+   // browser usually exposes only its own pad, even on the right screen.
+   const shared=playing&&socket.path==='同机直连'&&all.length>1;
+   const active=shared?[all[side()]]:all.slice(0,playing||app.limit===1?1:2);
+   for(const [i,slot] of slots){
+     if(!active.some(p=>p.index===i&&p.id===slot.pad.id)){
+       clearOne(slot);slots.delete(i);
+       if(primary?.index===i)primary=null;
+       const removed=!all.some(p=>p.index===i&&p.id===slot.pad.id);
+       if(removed&&!modal&&ready()&&!app.home()&&slot.used)app.lost?.(slot);
+       if(removed&&!modal&&slot.used)toast(nameOf(slot.pad)+' 已断开')
+     }
+   }
+   activePads=active;
+   const sampled=[];
+   for(const p of active){
+     let s=slots.get(p.index);
+     if(!s){
+       const side=[...slots.values()].some(o=>o.side===0)?1:0;
+       s={side,extra:{},pad:p};slots.set(p.index,s);
+       if(!primary)primary=p;
+       if(!modal&&ready()&&!app.noDock)toast(nameOf(p)+' 已连接　'+p.names[0]+' 确认 · '+p.names[1]+' 返回')
+     }
+     const c=padButtons(s,p,dt,now);
+     if(c.active||!primary||primary.index===p.index)primary=p;
+     if(c.active){s.used=true;if(ready())app.unlock?.()}
+     if(playing)c.who=side();
+     sampled.push(c)
+   }
+   if(!ready())return;
+   if(blocked){
+     if(!sampled.some(c=>c.b.some(Boolean)))blocked=false;
+     else return
+   }
+   for(const c of sampled){
+     if(modal){
+       if(modal==='help'&&c.active&&style!==c.p.style){style=c.p.style;guide()}
+       modalPad(c);
+       if(blocked)break;
+       continue
+     }
+     if((c.hit(9)&&c.held(8)||c.hit(8)&&c.held(9))&&room()&&(playing||app.home())){
+       open('pair');break
+     }
+     if(app.guide&&(c.hit(10)&&c.held(11)||c.hit(11)&&c.held(10))&&(app.home()||app.paused?.())){
+       open('help');break
+     }
+     app.control?.(c);
+     if(modal)break
+   }
+   if(modal==='help'){
+     const available=active.length>0;
+     if(available!==!!guideAvailable||available&&lastLabels!==active.map(p=>p.label).join(',')){
+       guideAvailable=available;lastLabels=active.map(p=>p.label).join(',');style=currentStyle();guide()
+     }
+     illuminate()
+   }
+ }finally{updating=false}
+}
+let guideAvailable=false,lastLabels='';
+const cab=window.CarArcade={
+ use(opts){
+   if(app)throw Error('Already bound');
+   app=opts;deviceIssue=!navigator.getGamepads||window.isSecureContext===false;
+   attachUI();
+   if(!root)document.addEventListener('DOMContentLoaded',attachUI,{once:true});
+   requestAnimationFrame(nextFrame)
+ },
+ get side(){return side()},
+ get paired(){return playing},
+ get blocked(){return !!modal||blocked||losingFocus},
+ get ps(){return currentStyle()==='ps'},
+ get names(){return PAD_NAMES[currentStyle()]},
+ get label(){return primary?.label||''},
+ get version(){return 1},
+ pads(){return modal||blocked||losingFocus||document.hidden?[]:activePads},
+ openPair:()=>open('pair'),openHelp:()=>open('help'),disconnect:()=>terminate(),
+ nav:navDOM,nearest,pointer,aim:aimCursor,hideAim:slot=>aimCursor(slot,null),toast,
+ setMark:(node,props)=>Object.assign(node.style,props),
+ key:keySignal,clear:releaseAll,invalidate:()=>{renderKey=''},
+};
+window.addEventListener('keydown',onKey,true);
+window.addEventListener('keyup',onKey,true);
+window.addEventListener('gamepadconnected',()=>{lastScan=-1000;deviceIssue=false});
+window.addEventListener('gamepaddisconnected',()=>{lastScan=-1000});
+window.addEventListener('blur',blur);
+window.addEventListener('focus',focus);
+window.addEventListener('pagehide',()=>{if(socket)terminate();blur()});
+window.addEventListener('pageshow',focus);
+window.addEventListener('pointerdown',e=>{
+ if(!modal&&e.target!==host)for(const s of slots.values())unmark(s);
+ if(losingFocus)focus()
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();else focus()});
+
+})();
+</script>
 </head>
 <body>
 <canvas id="screen" tabindex="0" role="application" aria-label="滚动吧！理想同学。左右方向键倾斜，空格跳，短按 X 分裂，长按 X 合体。回车开始，Esc 暂停。">请使用支持 Canvas 的浏览器。</canvas>
@@ -4660,8 +5205,9 @@ function titleScreen(t){
  button('map',cx-bw*.249,sy,bw*.481,bw*.152,'选关地图','map','mint',bw*.055);
  button('album',cx+bw*.261,sy,bw*.454,bw*.152,'收藏册','book','white',bw*.055);
  let r=tall?42:34;
- bubble('help',r+23,r+21,r,'help','white','怎么玩');
- button('challenge',r*2+132,r+21,174,57,'挑战场','crown','sun',24);
+ const creditSpace=tall?Math.min(163,W*.203):Math.min(H*.225,W*.17);
+ bubble('help',creditSpace+r+23,r+21,r,'help','white','怎么玩');
+ button('challenge',creditSpace+r*2+132,r+21,174,57,'挑战场','crown','sun',24);
  bubble('audio',W-r*5-58,r+21,r,prefs.mute?'mute':'audio','white','声音');
  bubble('settings',W-r*3-41,r+21,r,'gear','white','设置');
  bubble('fullscreen',W-r-23,r+21,r,document.fullscreenElement?'shrink':'fullscreen','white','全屏');
@@ -4824,7 +5370,7 @@ function helpScreen(t){
  nameFlag(cx,y+46,phone?330:386,72,'怎么玩',37,'mint');
  bubble('close',x+width-32,y+32,33,'cross','red','返回');
  const gamepad=ui.padActive;
- const pairs=gamepad?[['LB / RB','左右倾斜'],['A','跳跃'],['B','短按分裂'],['按住 B','长按合体']]:[['← / →','左右倾斜'],['空格','跳跃'],['X','短按分裂'],['按住 X','长按合体']];
+ const pairs=gamepad?[[CarArcade.names[4]+' / '+CarArcade.names[5],'左右倾斜'],[CarArcade.names[0],'跳跃'],[CarArcade.names[1],'短按分裂'],['按住 '+CarArcade.names[1],'长按合体']]:[['← / →','左右倾斜'],['空格','跳跃'],['X','短按分裂'],['按住 X','长按合体']];
  let dy=(height-(phone?382:310))/4;
  const tips=['按住一侧让世界倾斜，反向倾斜减速。','起跳时保持倾斜，才能摘到空中的果实。','在发光的树洞分裂，或乘风飞上天空。','大团子更沉，跳起后能压开裂纹地面。'];
  for(let i=0;i<4;i++){
@@ -5405,7 +5951,7 @@ function trialBoard(t,live){
 function guideFor(r,short=false){
  const p=r.leader,b=r.C.beds[p.b],part=zoneAt(b,p.u),k=part.k,o=part.device;
  const n=r.balls.length,gate=r.blocker,du=gate?gate.u-p.u:1e5;
- let f=ui.padActive?'B':touchUI?'分合键':'X',jmp=ui.padActive?'A':touchUI?'跳跃键':'空格';
+ let f=ui.padActive?CarArcade.names[1]:touchUI?'分合键':'X',jmp=ui.padActive?CarArcade.names[0]:touchUI?'跳跃键':'空格';
  const sign=b.dir===1?'右':'左';
  const text=(icon,s)=>[icon,s];
  if(r.practice)return gardenTip(r,f,jmp);
@@ -5560,7 +6106,7 @@ function playHUD(t){
  let y=tall?H-1.86*R:H-R*1.53-19;
  let gap=R*2.28,margin=R*1.48;
  const x1=margin,x2=x1+gap,x4=W-margin,x3=x4-gap;
- const labelKeys=ui.padActive?['LB','RB','B','A']:['←  A','D  →','X','空格'];
+ const labelKeys=ui.padActive?[4,5,1,0].map(i=>CarArcade.names[i]):['←  A','D  →','X','空格'];
  if(touchUI)labelKeys.fill('');
  const multi=run.balls.length>1;
  commandButton('left',x1,y,R,key.left,'arrow','左倾',labelKeys[0],'white',PI);
@@ -6794,13 +7340,14 @@ function onKey(e,down){
 function readPad(){
  if(!navigator.getGamepads)return;
  let pad=null;
- try{pad=Array.from(navigator.getGamepads()).find(Boolean)}catch{return}
+ try{pad=CarArcade.pads()[0]}catch{return}
  if(!pad){
-  if(padBefore.length){for(let i=0;i<20;i++)held.delete('gp'+i);padBefore=[];stick=0}
+  if(padBefore.length){for(let i=0;i<20;i++)held.delete('gp'+i);padBefore=[];stick=0;ui.padActive=false}
   return;
  }
  const p=pad.buttons.map(k=>k.pressed||k.value>.48),r=i=>p[i]&&!padBefore[i];
  let a=Math.abs(pad.axes[0]||0)>.17?pad.axes[0]:0;
+ if(Math.abs(pad.axes[1])>.51)p[pad.axes[1]<0?12:13]=true;
  if(p.some(Boolean)||a){ui.padActive=true;touchUI=false}
  if(ui.concert){
   if(r(0))accept();else if(r(1)||r(9))backKey();
@@ -6845,6 +7392,19 @@ function initInput(){
  addEventListener('pagehide',()=>saveRest(true));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)losingFocus();else{jukebox.setVolumes();lastFrame=0}});
 }
+CarArcade.use({
+ limit:1,ready:()=>ui.ready,
+ home:()=>ui.mode==='title'&&!ui.layer&&!ui.concert&&!film,
+ paused:()=>ui.mode==='pause'&&!ui.layer&&!ui.concert&&!film,
+ place:(a,w,h)=>ui.mode==='pause'?[79,7.7,true]:a>=2.52?[50,7.8,h<500]:a<1.23?[89,14.2,true]:[a<1.5?60:59,7,h<510],
+ mark:(node,w,h)=>CarArcade.setMark(node,{width:w/h>=2.52?'min(18vh,11vw)':w/h<.952?'19vw':'min(21.5vh,16.3vw)',left:'1.7%',top:w/h>=2.52?'13.4%':w/h<.952?'3%':(Math.min(7.6,56/H*100)-1.9)+'%'}),
+ unlock:()=>jukebox.arm(),
+ guide:()=>({title:'理想同学 · 滚滚果园',
+  rows:[['左摇杆 / 方向键','控制倾斜 / 菜单选择'],[[4,5],'向左 / 向右倾斜'],[0,'跳跃 / 确认'],[1,'短按分裂，长按合体 / 返回'],[2,'分合 / 演示加速'],[9,'暂停 / 继续']]}),
+ lost(){clearInput();if(ui.mode==='play'&&!ui.layer&&!ui.concert)transition('pause')},
+ release(){stick=0;padBefore=[];axisOld='';for(let i=0;i<20;i++)held.delete('gp'+i)}
+});
+
 init().catch(e=>{document.querySelector('#msg').textContent='载入失败，请重新打开游戏';console.error(e)});
 
 
