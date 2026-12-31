@@ -1,5 +1,5 @@
 // Only handle this game's public files inside the deployment directory.
-const scope=self.registration.scope,prefix='gggy/'+scope+'@',release='55b6e426677e28',store=prefix+release;
+const scope=self.registration.scope,prefix='gggy/'+scope+'@',release='6c9ec5775c0b9e',store=prefix+release;
 const publicFiles=['index.html','guide.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png'];
 const pages=publicFiles.map(f=>new URL(f,scope).href);
 async function getRelease(url){

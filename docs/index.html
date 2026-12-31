@@ -7956,6 +7956,14 @@ function starRow(x,y,r,n,total=3){
   if(j<n)golden(xx,y,r,0);else star(xx,y,r,'#c8ded9','#9ebcb7',r*.139);
  }
 }
+function orchardLock(x,y,k=1){
+ put(x,y,k,.076);
+ path('M-10 0V-9C-10-25 10-25 10-9V0',null,INK,11);
+ path('M-10 0V-9C-10-25 10-25 10-9V0',null,PAPER,5);
+ round(-18,-6,36,28,9,'#ffbd32',INK,3.6);
+ path('M-12 2Q-12-1-6-1L0-1',null,'#fff2ac',3);
+ circle(0,6,4,INK);round(-2,6,4,9,2,INK);pop()
+}
 function worldNavigation(w,t){
  const y=tall?148:81;
  const r=tall?39:33;
@@ -7971,12 +7979,14 @@ function worldNavigation(w,t){
   let x=W/2+(j-2)*(tall?76:63);
   boxTarget('world'+j,x,h,tall?73:60,50,WORLDS[j].name);
   if(w===j||activeKey('world'+j))circle(x,h,tall?30:26,'#ffe897',PAPER,3);
-  fruitIcon(x,h,(w===j?19:15)*(tall?1.16:1),j,.05*sin(t+j))
+  fruitIcon(x,h,(w===j?19:15)*(tall?1.16:1),j,.05*sin(t+j));
+  if(!openAdventure(j*8))orchardLock(x+12,h+8,tall?.72:.61)
  }
 }
 
 function mapScreen(t){
- const n=ui.selected,w=n/8|0,l=n%8;
+ const n=ui.selected,w=n/8|0,l=n%8,locked=!openAdventure(n),hint=locked?stageCondition(n):ROUTES[n][2];
+ const action='前往 '+fmtLevel(resumeId());
  panelBackdrop(w,t,'#00000000');
  const data=book.levels[n]||{};
  const cx=W/2;
@@ -8032,20 +8042,22 @@ function mapScreen(t){
    }
    pop()
   }
-  faceButton(0,0,2*r,2*r,j===7?'red':current?'sun':info?'mint':'white',false,lit);
+  const shut=!openAdventure(i);
+  faceButton(0,0,2*r,2*r,shut?'navy':j===7?'red':current?'sun':info?'mint':'white',false,lit);
   if(j===7)pict('crown',0,0,r*.68,MILK);
-  else digits(j+1,0,-1,r*.953,info&&!current?PAPER:COCOA);
+  else digits(j+1,0,-1,r*.953,shut||info&&!current?PAPER:COCOA);
+  if(shut)orchardLock(r*.68,-r*.52,r*.024);
   if(info){
    for(let k=0;k<3;k++){
     const vx=(k-1)*r*.52,vy=r*.88+(1-Math.abs(k-1))*4;
     if(k<countStars(info))golden(vx,vy,r*.256);else circle(vx,vy,6.3,'#305661',MILK,1.4)
    }
   }
-  if(info?.perfect){
+  if(info?.perfect&&!shut){
    const s=r*.825;
    circle(s,-s,r*.4,'#c22c61',PAPER,2.74);pict('crown',s,-s,r*.27,'#ffe580');
   }
-  if(current)doll(0,-r*1.84+sin(t*4)*4,r*.604,{t,flap:.65,idle:true,pin:prefs.badge,bare:prefs.badge===-1});
+  if(current&&!shut)doll(0,-r*1.84+sin(t*4)*4,r*.604,{t,flap:.65,idle:true,pin:prefs.badge,bare:prefs.badge===-1});
   pop()
  }
  worldNavigation(w,t);
@@ -8053,19 +8065,28 @@ function mapScreen(t){
  if(tall){
   pad(cx,bottom,wid,383,41);
   label(fmtLevel(n)+'  '+ROUTES[n][0],cx,bottom-132,40,COCOA);
-  label(ROUTES[n][2],cx,bottom-68,27,'#305661','center',800,wid-67);
+  label(hint,cx,bottom-68,27,'#305661','center',800,wid-67);
   mapStats(data,cx,bottom+5,.92);
+  if(locked){
+   orchardLock(cx-233,bottom+106,1.09);label('未解锁',cx-135,bottom+107,30,INK);
+   button('frontier',cx+155,bottom+107,279,87,action,'map','mint',31);return
+  }
   button('demo',cx-158,bottom+107,286,87,'全收集示范','book','mint',31);
   button('go',cx+155,bottom+107,279,87,'进入关卡','play','red',31);
  }else{
   pad(cx,bottom,wid,179,33);
   const a=cx-wid*.5+44;
   label(fmtLevel(n)+'   '+ROUTES[n][0],a,bottom-32,34,COCOA,'left',950,wid*.43);
-  label(ROUTES[n][2],a,bottom+29,22,'#305661','left',700,wid*.36);
+  label(hint,a,bottom+29,22,'#305661','left',700,wid*.36);
   const x=cx+wid*.057;
   starRow(x-(data.time?49:0),bottom-32,20,countStars(data));
   if(data.time)digits(clockStr(data.time),x+66,bottom-32,22,'#305661');
   mapStats(data,x,bottom+29,Math.min(.626,wid/2010));
+  if(locked){
+   orchardLock(cx+wid*.5-213,bottom-38,.88);
+   label('未解锁',cx+wid*.5-133,bottom-38,26,INK);
+   button('frontier',cx+wid*.5-159,bottom+34,248,64,action,'map','mint',27);return
+  }
   button('go',cx+wid*.5-159,bottom-36,248,64,'进入关卡','play','red',29);
   button('demo',cx+wid*.5-159,bottom+39,248,58,'全收集示范','book','mint',24);
  }
@@ -8102,6 +8123,7 @@ function albumScreen(t){
    fade(.6);siteIcon(SITES[name][0],x,y-19,r*.42,w,t,SITES[name][2]);pop();
    circle(x+r*.6,y-19+r*.49,r*.23,INK);pict('help',x+r*.6,y-19+r*.49,r*.164,PAPER)
   }
+  if(!openAdventure(index))orchardLock(x+r*.55,y-19+r*.42,r*.021);
   label(fmtLevel(index)+'  '+ROUTES[index][0],x,y+dh*.32,tall?23:21,COCOA,'center',900,dx-18);
  }
  const crowns=book.levels.filter(q=>q?.perfect).length;
@@ -8222,7 +8244,7 @@ function resultScreen(t){
   if(j===3)golden(x,y,30,t*.5);
   digits(val,x,y+h*.093,29,COCOA)
  }
- label(award?'新帽徽已解锁，可在设置里佩戴':!run.patch||run.chicks<3?'找齐 3 只啾啾和布贴，可获一颗收集星':run.population<20?'还差 '+(20-run.population)+' 位，带齐 20 位才能拿成长星':perfectRun(run)?'全收集！一颗星籽都没落下，获得金冠。':'团子、啾啾和布贴都到家啦！',cx,y0+h*.731,24,'#8d542d','center',900,w-66);
+ label(ui.unlocked!=null?'已解锁 '+fmtLevel(ui.unlocked)+'  '+ROUTES[ui.unlocked][0]+(award?'    ·    获得新帽徽':''):award?'新帽徽已解锁，可在设置里佩戴':!run.patch||run.chicks<3?'找齐 3 只啾啾和布贴，可获一颗收集星':run.population<20?'还差 '+(20-run.population)+' 位，带齐 20 位才能拿成长星':perfectRun(run)?'全收集！一颗星籽都没落下，获得金冠。':'团子、啾啾和布贴都到家啦！',cx,y0+h*.731,24,'#8d542d','center',900,w-66);
  const y=y0+h*.866;
  bubble('retry',cx-w*.395,y,36,'retry','white','重玩');
  bubble('map',cx-w*.277,y,36,'map','white','地图');
@@ -9043,7 +9065,7 @@ function companion(t,live){
   medallion(x,textY,53,run.patch?'#ffdf63':'#ffe6a4','#254c5c','#fff9e5',null);
   if(run.patch)patchStar(x,textY,37,C.id);else pict('help',x,textY,27,'#315265');
  }else{
-  cuePill(cx,textY-12,W-227,C.tip,'flag',1,29);
+  cuePill(cx,textY-12,W-227,openAdventure(id)?C.tip:stageCondition(id),'flag',1,29);
   label('成长果 19   ·   啾啾 3   ·   布贴 1   ·   星籽 '+C.seeds,cx,textY+54,23,PAPER,'center',800,W-120,COCOA,5)
  }
 }
@@ -9117,6 +9139,7 @@ const FILMS=[
 // path and contains only left/right, jump and split button durations.
 let film=null;
 function screenFilm(id,fromPlayer=false){
+ if(!openAdventure(id))return lockedAdventure(id);
  let previous=film?.before||{mode:ui.mode,run,lens,dust,selected:ui.selected};
  film={id,before:previous,k:0,left:0,mask:1,rate:1,scrub:null,freeze:false,ended:false,count:0,leap:0,fold:0,total:FILMS[id].reduce((a,v)=>a+(v>>4),0)};
  ui.selected=id;dust=new Dust();
@@ -9351,11 +9374,32 @@ function unpackRun(data,id,onEvent){
  r.blocker=C.mechanisms[data.barrier]||null;
  return r;
 }
+// A pre-lock save from a later stage can be resumed once its turn arrives.
+const LATER_REST=REST_SLOT+'.later';
+let postponed=null;
 function restoreRead(){
  try{
-  const data=JSON.parse(localStorage.getItem(REST_SLOT));
-  if(validHeader(data)&&data.id===book.last)standby=data;
+  const later=JSON.parse(localStorage.getItem(LATER_REST));
+  if(validHeader(later))postponed=later
  }catch{}
+ try{
+  const data=JSON.parse(localStorage.getItem(REST_SLOT));
+  if(!validHeader(data)||data.id!==book.last)return;
+  if(openAdventure(data.id))standby=data;
+  else{
+   postponed=data;
+   localStorage.setItem(LATER_REST,JSON.stringify(data))
+  }
+ }catch{ui.local=false}
+}
+function restorePostponed(id){
+ if(!postponed||postponed.id!==id||!openAdventure(id))return false;
+ standby=postponed;postponed=null;
+ try{
+  localStorage.setItem(REST_SLOT,JSON.stringify(standby));
+  localStorage.removeItem(LATER_REST)
+ }catch{ui.local=false}
+ return true
 }
 function eraseRest(){
  standby=null;restAt=0;
@@ -9653,7 +9697,7 @@ function readLocal(){
   book.last=clamp(v.book.last|0,0,39);
   book.levels=book.levels.map((_,i)=>{
    const q=v.book.levels[i];
-   return q?.clear?{clear:true,perfect:!!q.perfect,n:clamp(q.n|0,1,20),seeds:q.perfect?totalSeeds(i):clamp(q.seeds|0,0,totalSeeds(i)),chicks:clamp(q.chicks|0,0,3),patch:q.patch?1:0,time:clamp(+q.time||0,0,99999)}:null;
+   return q?.clear===true?{clear:true,perfect:!!q.perfect,n:clamp(q.n|0,1,20),seeds:q.perfect?totalSeeds(i):clamp(q.seeds|0,0,totalSeeds(i)),chicks:clamp(q.chicks|0,0,3),patch:q.patch?1:0,time:clamp(+q.time||0,0,99999)}:null;
   });
   for(let k of Object.keys(defaults))if(typeof v.prefs?.[k]===typeof defaults[k])prefs[k]=v.prefs[k];
   prefs.music=clamp(prefs.music);prefs.effect=clamp(prefs.effect);prefs.badge=clamp(prefs.badge|0,-1,5);
@@ -9664,14 +9708,32 @@ function saveGame(){
  catch{ui.local=false}
 }
 function hasScores(){return !!standby||book.levels.some(a=>a?.clear)||book.last!==0}
-function resumeId(){return book.last}
+// Record medals separately from the continuous adventure route.
+function nextAdventure(){
+ const i=book.levels.findIndex(q=>!q?.clear);
+ return i<0?39:i
+}
+function openAdventure(id){
+ return Number.isInteger(id)&&id>=0&&id<=nextAdventure()
+}
+function resumeId(){
+ if(standby&&openAdventure(standby.id))return standby.id;
+ return nextAdventure()
+}
+function stageCondition(i){return '通关 '+fmtLevel(i-1)+' 后解锁'}
+function lockedAdventure(i){
+ ui.selected=i;
+ if(ui.mode!=='map'){run=lens=dust=null;transition('map')}
+ else{focusKey='level'+i;updateSpoken()}
+ toast('请先通关 '+fmtLevel(nextAdventure())+'  '+ROUTES[nextAdventure()][0],2.2)
+}
 function toast(msg,secs=1.53){
  ui.toast=msg;ui.toastTime=secs;
 }
 function updateSpoken(){
  const n=document.getElementById('readout');
  if(!n)return;
- n.textContent=ui.concert?PARTY_TITLES[ui.concert.w]+'，'+ui.concert.cast.length+' 位理想同学一起合唱':ui.layer==='help'?'按住左右键倾斜，两键同按再松手跳跃。短按X分裂，长按X合体。':ui.mode==='play'?(film?'全收集示范 ':'正在游玩 ')+run.C.title:ui.mode==='title'?GAME_TITLE+'，按回车开始冒险':ui.mode==='challenge'?'果园挑战场，选择机关短跑或首领对决':ui.mode==='map'?'选择关卡 '+ROUTES[ui.selected][0]:['friends','portrait'].includes(ui.mode)?'同学图鉴，第 '+(ui.friend+1)+' 位，'+LOOK_NAMES[FRIEND_ORDER[ui.friend]]:'Lico Rico理克理克';
+ n.textContent=ui.concert?PARTY_TITLES[ui.concert.w]+'，'+ui.concert.cast.length+' 位理想同学一起合唱':ui.layer==='help'?'按住左右键倾斜，两键同按再松手跳跃。短按X分裂，长按X合体。':ui.mode==='play'?(film?'全收集示范 ':'正在游玩 ')+run.C.title:ui.mode==='title'?GAME_TITLE+'，按回车开始冒险':ui.mode==='challenge'?'果园挑战场，选择机关短跑或首领对决':ui.mode==='map'?'选择关卡 '+fmtLevel(ui.selected)+' '+ROUTES[ui.selected][0]+(openAdventure(ui.selected)?'':'，未解锁，'+stageCondition(ui.selected)):['friends','portrait'].includes(ui.mode)?'同学图鉴，第 '+(ui.friend+1)+' 位，'+LOOK_NAMES[FRIEND_ORDER[ui.friend]]:'Lico Rico理克理克';
 }
 function transition(mode){
  const resume=ui.mode==='pause'&&mode==='play';jukebox.quiet();ui.concert=null;
@@ -9686,7 +9748,10 @@ function openLayer(name){
  clearInput();ui.layer=name;ui.toast='';spots=[];focusKey=pressKey=hoverKey='';updateSpoken();
 }
 function startStage(id,resume=false){
- id=clamp(id|0,0,39);ui.selected=book.last=id;
+ if(!Number.isInteger(id)||id<0||id>=40)return transition('title');
+ if(!openAdventure(id))return lockedAdventure(id);
+ ui.selected=book.last=id;
+ resume=restorePostponed(id)||resume;
  dust=new Dust();
  const feedback=(k,q)=>{dust.pulse(k,q);jukebox.cue(k,q)};
  run=null;
@@ -9699,19 +9764,21 @@ function startStage(id,resume=false){
  jukebox.score(run.activeBoss?'boss':run.C.theme.song);
 }
 function finishStage(){
- if(ui.mode!=='play'||run.practice)return;
+ if(ui.mode!=='play'||!run?.done||film||run.practice)return;
  if(run.trial){finishTrial();concertStart();return}
- const i=run.C.id,last=book.levels[i]||{};
+ const i=run.C.id,last=book.levels[i]||{},previous=nextAdventure();
+ if(!openAdventure(i))return lockedAdventure(i);
  ui.newPin=i%8===7&&!last.clear;
  book.levels[i]={clear:true,perfect:last.perfect||perfectRun(run),n:Math.max(last.n||0,run.population),chicks:Math.max(last.chicks||0,run.chicks),seeds:last.perfect||perfectRun(run)?totalSeeds(i):Math.min(totalSeeds(i),Math.max(last.seeds||0,run.seeds)),patch:last.patch||run.patch,time:Math.min(run.time,last.time||1e9)};
- book.last=i===39?Math.max(0,book.levels.findIndex(z=>!z)):i+1;
+ book.last=nextAdventure();ui.unlocked=book.last>previous?book.last:null;
  eraseRest();saveGame();transition('win');concertStart();
  if(!ui.local)toast('本次成绩仅能在当前页面保留',4);
 }
 function changeWorld(d){
  const old=ui.selected;
  ui.selected=((Math.floor(old/8)+d+5)%5)*8+old%8;
- jukebox.score(WORLDS[Math.floor(ui.selected/8)].song);
+ if(ui.mode==='map'&&ui.selected>nextAdventure()&&(ui.selected>>3)===(nextAdventure()>>3))ui.selected=nextAdventure();
+ updateSpoken();jukebox.score(WORLDS[Math.floor(ui.selected/8)].song);
 }
 function toggleFull(){
  try{
@@ -9771,6 +9838,9 @@ function act(key){
  if(ui.layer)return;
  if(key==='pet'){if(!ui.petTime){ui.petTime=.001;jukebox.cue('split')}return}
  if(key==='start'){startStage(resumeId(),true);return}
+ if(key==='frontier'){
+  ui.selected=resumeId();transition('map');focusKey='level'+ui.selected;return
+ }
  if(key==='home'){run=lens=dust=null;transition('title');return}
  if(key==='map'||key==='album'){
   if(run)ui.selected=run.C.id;
@@ -9796,13 +9866,13 @@ function act(key){
  if(key.startsWith('world')){changeWorld((+key.slice(5))-(ui.selected>>3));return}
  if(key.startsWith('level')){
   const i=+key.slice(5);
-  if(ui.selected===i){startStage(i)}else ui.selected=i;
+  if(ui.selected===i){startStage(i)}else{ui.selected=i;updateSpoken()}
   return;
  }
  if(key.startsWith('patch')){
   ui.selected=+key.slice(5);transition('map');return;
  }
- if(key==='go')startStage(ui.selected);
+ if(key==='go'){startStage(ui.selected);return}
  if(!run)return;
  if(key==='pause'&&ui.mode==='play')transition('pause');
  if(key==='resume'&&ui.mode==='pause')transition('play');
@@ -9930,8 +10000,8 @@ async function init(){
  if(watch){
   ui.selected=Number(watch[1])-1;
   transition('map');screenFilm(ui.selected);
-  if(watch[2])seekTape(Math.min(film.total-1,Number(watch[2])*120)/film.total)
- }else if(direct)startStage(direct[2]?(Number(direct[1])-1)*8+Number(direct[2])-1:Number(direct[1])-1);
+  if(film&&watch[2])seekTape(Math.min(film.total-1,Number(watch[2])*120)/film.total)
+ }else if(direct&&(!direct[2]||/^[1-5]$/.test(direct[1])))startStage(direct[2]?(Number(direct[1])-1)*8+Number(direct[2])-1:Number(direct[1])-1);
  else if(location.hash==='#map')transition('map');
  else if(location.hash==='#friends')transition('friends');
  else if(location.hash==='#concert')concertPreview();

@@ -10,11 +10,17 @@
 
 **[开始冒险](https://never5and.github.io/rolling-orchard/)**　·　[读路线图](https://never5and.github.io/rolling-orchard/guide.html#stage1)　·　[听果屋合唱](https://never5and.github.io/rolling-orchard/index.html#concert)
 
+## 逐关解锁
+
+新玩家从 **1-1** 出发。亲自从起点到达终点，就能解锁下一关，无需集齐全部道具。每个世界的第八关通关后，下一个世界开放。
+
+同一浏览器会保留以前的通关和收集记录。若以前跳着玩过，先补上前面还没通过的关卡，后面的通关记录仍然有效。 旧版中途存档若在尚未开放的关卡，到达该关时会接上之前的位置。挑战场和练习场单独计分，不会改变冒险的通关进度。
+
 ## 先看哪一关
 
 40 关的地形、岔路和收藏位置都重新设计过。试试在潮汐钟摆上借力荡出去，在冰湖转盘上等准时机起跳，或在倒悬山道贴着天花板找近路。
 
-在[实景图鉴](https://never5and.github.io/rolling-orchard/guide.html#tour)里点图，可以从机关前开始看示范。想挑一条不同的路线，打开[地形对照](https://never5and.github.io/rolling-orchard/guide.html#compare)并排看各关的起伏、换层和道具分布。需要线索时再打开[收藏提示](https://never5and.github.io/rolling-orchard/guide.html#finds)。示范会保留冒险进度。
+在[实景图鉴](https://never5and.github.io/rolling-orchard/guide.html#tour)里点已解锁关卡的图片，可以从机关前开始看示范。想挑一条不同的路线，打开[地形对照](https://never5and.github.io/rolling-orchard/guide.html#compare)并排看各关的起伏、换层和道具分布。需要线索时再打开[收藏提示](https://never5and.github.io/rolling-orchard/guide.html#finds)。示范会保留冒险进度。
 
 | 关卡 | 路线图 | 操作示范 |
 | --- | --- | --- |
@@ -44,7 +50,7 @@
 
 扫码即可游玩，手机建议横屏。想挑战最后一位首领，可以直接进入[月亮团长](https://never5and.github.io/rolling-orchard/index.html#boss5)。
 
-也可以[下载完整网页包](https://github.com/Never5and/rolling-orchard/archive/refs/heads/main.zip)，解压后用浏览器打开 `docs/index.html` 即可游玩。打开 `docs/guide.html` 可以查看操作图解、直接选关或练习首领战。
+也可以[下载完整网页包](https://github.com/Never5and/rolling-orchard/archive/refs/heads/main.zip)，解压后用浏览器打开 `docs/index.html` 即可游玩。打开 `docs/guide.html` 可以查看操作图解、进入已开放的关卡或练习首领战。
 
 ## 乘风与合唱
 
