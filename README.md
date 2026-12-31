@@ -1,4 +1,8 @@
-# 滚动吧！理想同学
+# Lico Rico理克理克
+
+**[进入新版主界面](https://never5and.github.io/rolling-orchard-stage-1/five/)**　·　[打开本仓库的果园版](https://never5and.github.io/rolling-orchard/)
+
+## 果园版
 
 **v1.4.0**　｜　5 个世界 · 40 个关卡 · 20 位同学 · 5 场首领战
 
@@ -20,6 +24,10 @@
 | 4-6 倒着走的山 | [翻上倒悬山道](https://never5and.github.io/rolling-orchard/guide.html#stage30) | [吸顶后反向跳](https://never5and.github.io/rolling-orchard/index.html#film30-5) |
 | 5-2 旋转木马 | [星空游乐园](https://never5and.github.io/rolling-orchard/guide.html#stage34) | [在高处脱离木马](https://never5and.github.io/rolling-orchard/index.html#film34-9) |
 
+## 大连屏与联动地图
+
+左倾、右倾、分合、跳跃四个键排在操作屏左下角。点「换屏」或按 Q，按键随你换边。在副屏上切换「联动地图」和「全景模式」时，按键留在同一侧。
+
 ## PS5 与 Xbox 手柄
 
 驻车后，在系统中连接 DualSense 或 Xbox 手柄，进入游戏按任意键。浏览器开放手柄输入后，游戏会自动切换按键提示。主菜单点手柄图标或同时按下两根摇杆可查看键位。
@@ -30,7 +38,7 @@
 
 [操作图解](https://never5and.github.io/rolling-orchard/guide.html#controls)　·　[满员练习](https://never5and.github.io/rolling-orchard/index.html#practice)　·　[果园挑战场](https://never5and.github.io/rolling-orchard/index.html#challenge)
 
-<a href="https://never5and.github.io/rolling-orchard/"><img src="docs/play-qr.png" alt="扫码试玩《滚动吧！理想同学》" width="180" height="180"></a>
+<a href="https://never5and.github.io/rolling-orchard/"><img src="docs/play-qr.png" alt="扫码试玩《Lico Rico理克理克》" width="180" height="180"></a>
 
 [**乘风练习**](https://never5and.github.io/rolling-orchard/index.html#wind)　·　[**挑战高空马戏**](https://never5and.github.io/rolling-orchard/index.html#wind15)
 

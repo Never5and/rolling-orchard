@@ -1,29 +1,40 @@
-// Cache only this game's own public files under its actual deployment path.
-const scope=self.registration.scope,prefix='gggy/'+scope+'@',store=prefix+'f0474afa1d6de4';
+// Only handle this game's public files inside the deployment directory.
+const scope=self.registration.scope,prefix='gggy/'+scope+'@',release='55b6e426677e28',store=prefix+release;
 const publicFiles=['index.html','guide.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png'];
 const pages=publicFiles.map(f=>new URL(f,scope).href);
-self.addEventListener('install',e=>{
- e.waitUntil((async()=>{
+async function getRelease(url){
+ const download=new URL(url);
+ download.searchParams.set('rev',release);
+ const response=await fetch(download.href,{cache:'reload'});
+ if(!response.ok)throw new Error('Could not load '+url);
+ return response;
+}
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{
   const cache=await caches.open(store);
-  await cache.addAll(pages.map(url=>new Request(url,{cache:'reload'})));
+  await Promise.all(pages.map(async url=>cache.put(url,await getRelease(url))));
   await self.skipWaiting();
  })());
 });
-self.addEventListener('activate',e=>{
- e.waitUntil((async()=>{
-  const names=await caches.keys();
-  await Promise.all(names.filter(x=>x.startsWith(prefix)&&x!==store).map(x=>caches.delete(x)));
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  // Take over first. An old controller must not try to read a deleted cache.
   await self.clients.claim();
- })())
+  const names=await caches.keys();
+  await Promise.all(names.filter(k=>k.startsWith(prefix)&&k!==store).map(k=>caches.delete(k)));
+ })());
 });
-self.addEventListener('fetch',e=>{
- const req=e.request;
+self.addEventListener('fetch',event=>{
+ const req=event.request;
  if(req.method!=='GET'||!req.url.startsWith(scope))return;
- let url=new URL(req.url);url.hash='';url.search='';
- let candidate=url.href===scope?pages[0]:url.href;
- if(!pages.includes(candidate))return;
- e.respondWith((async()=>{
-  const cache=await caches.open(store);
-  return await cache.match(candidate)||fetch(req);
+ const url=new URL(req.url);url.hash='';url.search='';
+ const key=url.href===scope?pages[0]:url.href;
+ if(!pages.includes(key))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(store),hit=await cache.match(key);
+  if(hit)return hit;
+  const fresh=await getRelease(key);
+  try{await cache.put(key,fresh.clone())}catch{}
+  return fresh;
  })());
 });
