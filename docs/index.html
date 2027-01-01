@@ -2,6 +2,144 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>
+/* Shared by the shelf and the standalone builds. Keep the original device
+   pixel ratio for CSS/input. Only the games' render targets use .density(). */
+(function(key){
+ 'use strict';
+ if(window.N5Display)return;
+ const q=new URLSearchParams(location.search),name='never5and-performance.v1';
+ const isHall=key==='shelf',dual=window!==parent&&q.get('hall')==='2';
+ const valid=x=>['auto','8155','full'].includes(x);
+ let pref='auto',parentLink=null;
+ try{if(dual&&parent.location.origin===location.origin)parentLink=parent.Never5andLounge}catch{}
+ try{const v=localStorage.getItem(name);if(valid(v))pref=v}catch{}
+ if(valid(q.get('perf')))pref=q.get('perf');
+ let fixed=!!parentLink,reason='',identified=false;
+ const info=[navigator.userAgent,navigator.platform,navigator.userAgentData?.platform].filter(Boolean).join(' ');
+ const android=/Android|Li[ _-]?Auto|Li[ _-]?Xiang|\bIVI\b|Automotive|理想|Qualcomm|Adreno|QCOM/i.test(info);
+ const chip=s=>/(?:^|[^a-z0-9.])(?:SA|SM|QCOM|Snapdragon|Qualcomm)?[ _/-]?8155P?(?![a-z0-9.])/i.test(s);
+ const car=s=>/\bLi[ _-]?(?:Auto|Xiang)|理想|\bL9\b|Automotive|HeadUnit|\bIVI\b|carbrowser|车机|LiOS|LiCar/i.test(s);
+ let gpu='';
+ function renderer(){
+  if(!android||dual||chip(info)||pref!=='auto')return '';
+  let ctx;
+  try{
+   const c=document.createElement('canvas');c.width=c.height=2;
+   ctx=c.getContext('webgl',{alpha:false,antialias:false,depth:false});
+   const ext=ctx&&ctx.getExtension('WEBGL_debug_renderer_info');
+   return ext?String(ctx.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';
+  }catch{return ''}
+  finally{try{ctx?.getExtension('WEBGL_lose_context')?.loseContext()}catch{}}
+ }
+ function detect(s){
+  if(chip(s)){identified=true;reason='8155'}
+  // Adreno 640 also appears on phones. Require an in-car hint for this fallback.
+  else if(!identified&&car(s)&&/Adreno(?:\s*\(TM\))?[\s_-]*640\b/i.test(s)&&!/\b(?:SA)?8295P?\b/i.test(s)){
+   identified=true;reason='车机 GPU';
+  }
+ }
+ gpu=renderer();detect(info+' '+gpu);
+ let slow=false,scale=1;
+ const economical=()=>pref==='8155'||pref==='auto'&&(identified||slow);
+ function refresh(){
+  const low=economical();
+  document.documentElement.dataset.rendering=low?'eco':'standard';
+  if(low)document.documentElement.dataset.profile=pref==='8155'?'8155':reason||'adaptive';
+  else delete document.documentElement.dataset.profile;
+  window.dispatchEvent(new CustomEvent('n5profile',{detail:{low}}));
+ }
+ function update(){
+  const old=economical();
+  if(!fixed)detect(info+' '+gpu+' '+(model||''));
+  refresh();
+  if(old!==economical()&&!isHall)window.dispatchEvent(new Event('resize'));
+ }
+ let model='';
+ if(!fixed&&pref==='auto'&&navigator.userAgentData?.getHighEntropyValues){
+  navigator.userAgentData.getHighEntropyValues(['model']).then(o=>{model=o.model;update()}).catch(()=>{});
+ }
+ function pair(auto=false){
+  if(parentLink){parentLink.settings?.(window);return true}
+  if(location.protocol==='file:')return false;
+  const origin=/^https?:$/.test(location.protocol)&&(
+    location.hostname==='never5and.github.io'||location.protocol==='http:'||
+    location.hostname==='localhost'||location.hostname==='127.0.0.1')?location.origin:'https://never5and.github.io';
+  const url=new URL('/ten-views-play/games/',origin);
+  url.searchParams.set('dual','1');
+  url.searchParams.set('game',key==='duet'||key==='steady'?'music':key);
+  if(valid(q.get('perf')))url.searchParams.set('perf',pref);
+  if(auto===true)location.replace(url.href);else location.assign(url.href);
+  return true;
+ }
+ function adapt(){
+  if(pref!=='auto'||economical())return;
+  slow=true;reason='adaptive';refresh();
+  if(!isHall)window.dispatchEvent(new Event('resize'));
+ }
+ let count=0,last=0,sum=0,misses=0,windows=0;
+ function sample(now){
+  const dt=now-last;last=now;
+  if(document.hidden||dt>250||dt<5||pref==='full')return;
+  count++;sum+=dt;if(dt>42)misses++;
+  if(sum<2200||count<16)return;
+  const struggling=sum/count>42&&misses/count>.35;
+  if(struggling)windows++;else windows=0;
+  if(!economical()&&windows>=2&&pref==='auto'){
+   adapt();windows=0;
+  }else if(economical()&&windows>=2&&scale>.76){
+   scale=Math.max(.76,scale-.12);windows=0;
+   window.dispatchEvent(new Event('resize'));
+  }
+  count=0;misses=0;sum=0;
+ }
+ const device=window.N5Display={
+   key,pair,sample,adapt,get embedded(){return !!parentLink},
+   pad:yes=>parentLink?.pad?.(window,yes),
+   fullscreen:()=>parentLink?.fullscreen?.(window),
+   get low(){return economical()},get scale(){return scale},get pref(){return pref},
+   get reason(){return pref==='8155'?'手动':pref==='full'?'':reason},
+   get fps(){return economical()?30:60},
+   density(ratio=window.devicePixelRatio||1,canvas=false){
+    if(!economical())return ratio;
+    const limit=canvas?1152000:835000;
+    return Math.min(ratio,1,Math.sqrt(limit/Math.max(1,innerWidth*innerHeight)))*scale;
+   },
+   set(value){
+    if(fixed||!valid(value))return;
+    pref=value;slow=false;scale=1;windows=0;count=0;sum=0;misses=0;
+    if(pref==='auto'&&!gpu)gpu=renderer();
+    try{localStorage.setItem(name,pref)}catch{}
+    update();
+   }
+ };
+ refresh();
+ if(isHall)return;
+ if(!parentLink&&(q.get('pair')==='1'||q.get('dual')==='1'||location.hash==='#dual'||
+   (key==='duet'||key==='steady')&&q.get('mode')==='pair'&&q.get('join')!=='clock')&&pair(true))return;
+ if(parentLink&&parentLink.init?.(window,key,device))return;
+ // Cap drawing only. Animation timestamps, physics and audio are in real time.
+ if(['duet','steady','music'].includes(key))return;
+ const frame=requestAnimationFrame.bind(window),pending=new Map();
+ let slot=0,scheduled=false,at=-Infinity;
+ function next(now){
+   if(!pending.size){scheduled=false;return}
+   const step=economical()?1000/30:0;
+   if(now-at+.75<step){frame(next);return}
+   at=step&&now-at<step*1.65?at+step:now;
+   scheduled=false;sample(now);
+   for(const [i,fn] of Array.from(pending)){
+     if(!pending.delete(i))continue;
+     try{fn(now)}catch(err){setTimeout(()=>{throw err},0)}
+   }
+ }
+ if(parentLink||android||economical()||navigator.maxTouchPoints>0){
+  window.requestAnimationFrame=fn=>{const i=++slot;pending.set(i,fn);if(!scheduled){scheduled=true;frame(next)}return i};
+  window.cancelAnimationFrame=i=>pending.delete(i);
+ }
+})('roll');
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#fff9e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -462,6 +600,8 @@ function terminate(msg='已断开',bad=false){
  }
 }
 function open(kind,keep=false){
+ if(kind==='pair'&&window.N5Display?.pair())return;
+ if(kind==='pair'&&socket?.lobby){socket.menu();return}
  if(!root||!ready())return;
  if(kind==='pair'&&(!room()||!playing&&!app.home()))return;
  if(!modal){
@@ -534,6 +674,12 @@ function renderDock(){
  if(modal&&!playing)mask.classList.toggle('right',!!app.right?.());
  el('credit').hidden=!extraMark||!atHome||!!modal;
  dock.hidden=!!modal||!visible||app.noDock;
+ if(window.N5Display?.embedded){
+   if(extraMark&&app.mark&&atHome)app.mark(el('credit'),innerWidth,innerHeight);
+   window.N5Display.pad(!dock.hidden&&!!app.guide);
+   dock.hidden=true;
+   return;
+ }
  if(dock.hidden)return;
  const pair=!!room()&&(atHome||playing);
  el('dual').hidden=!pair;dock.classList.toggle('solo',!pair);
@@ -666,6 +812,8 @@ const cab=window.CarArcade={
  get names(){return PAD_NAMES[currentStyle()]},
  get label(){return primary?.label||''},
  get version(){return 1},
+ get menuReady(){return ready()&&(!app.home||app.home())},
+ unlock(){app?.unlock?.()},
  pads(){return modal||blocked||losingFocus||document.hidden?[]:activePads},
  openPair:()=>open('pair'),openHelp:()=>open('help'),disconnect:()=>terminate(),
  nav:navDOM,nearest,pointer,aim:aimCursor,hideAim:slot=>aimCursor(slot,null),toast,
@@ -3538,8 +3686,8 @@ function sizeDisplay(){
  dual=ratio>=2.52;ultra=dual;
  H=tall?Math.max(1240,798/ratio):Math.max(790,1132/(dual?ratio/2:ratio));
  totalW=W=H*ratio;
- const maxPix=prefs.lite?1536000:(ultra?4956160:3317760);
- const f=Math.min(Math.max(1,devicePixelRatio||1),Math.sqrt(maxPix/(w*h)));
+ const maxPix=window.N5Display.low?1070000:prefs.lite?1536000:(ultra?4956160:3317760);
+ const f=Math.min(Math.max(.45,window.N5Display.density(undefined,true)||1),Math.sqrt(maxPix/(w*h)));
  canvas.width=Math.round(w*f);canvas.height=Math.round(h*f);
  scalePx=canvas.width/W;
  main.setTransform(scalePx,0,0,scalePx,0,0);main.lineCap='round';main.lineJoin='round';main.imageSmoothingEnabled=true;
@@ -7280,10 +7428,10 @@ class Dust {
  pulse(name,p){
   const burst=(amount,colors,speed,life,mode='seed',g=364)=>{
    for(let j=0;j<amount;j++){
-    const a=TAU*(j/amount+Math.random()*.26),l=speed*(.28+.7*Math.random());
-    const time=life*(.67+Math.random()*.6);
-    this.items.push({x:p.x+cos(a)*p.r*.26,y:p.y+sin(a)*p.r*.26,dx:l*cos(a),dy:l*sin(a)-.36*l,r:3+Math.random()*6,g,
-     ang:a,spin:Math.random()*12-6,life:time,total:time,color:colors[j%colors.length],mode});
+    const a=TAU*(j/amount+(window.N5Display?.roll?.()??Math.random())*.26),l=speed*(.28+.7*(window.N5Display?.roll?.()??Math.random()));
+    const time=life*(.67+(window.N5Display?.roll?.()??Math.random())*.6);
+    this.items.push({x:p.x+cos(a)*p.r*.26,y:p.y+sin(a)*p.r*.26,dx:l*cos(a),dy:l*sin(a)-.36*l,r:3+(window.N5Display?.roll?.()??Math.random())*6,g,
+     ang:a,spin:(window.N5Display?.roll?.()??Math.random())*12-6,life:time,total:time,color:colors[j%colors.length],mode});
    }
   };
   const ring=(rad,col)=>this.halo.push({x:p.x,y:p.y,r:rad,color:col,t:0});
@@ -7295,11 +7443,11 @@ class Dust {
    case 'land':{
     const v=Math.min(p.val*.26,233),theta=p.tilt||0;
     for(let j=0;j<(p.r>46?10:5);j++){
-     const sign=j%2?1:-1,dx=sign*p.r*(.67+.035*j),dy=p.r*(.85+.04*Math.random());
-     const speed=sign*v*(.62+.46*Math.random()),life=.21+Math.random()*.21;
+     const sign=j%2?1:-1,dx=sign*p.r*(.67+.035*j),dy=p.r*(.85+.04*(window.N5Display?.roll?.()??Math.random()));
+     const speed=sign*v*(.62+.46*(window.N5Display?.roll?.()??Math.random())),life=.21+(window.N5Display?.roll?.()??Math.random())*.21;
      this.items.push({x:p.x+dx*cos(theta)-dy*sin(theta),y:p.y+dy*cos(theta)+dx*sin(theta),
-      dx:speed*cos(theta)+p.v*.32,dy:speed*sin(theta)-v*(.27+.29*Math.random()),g:560,
-      r:4.1+Math.random()*5,ang:0,spin:0,mode:'puff',life,total:life,color:j%3?'#fff8ed':'#ffe8a1'})
+      dx:speed*cos(theta)+p.v*.32,dy:speed*sin(theta)-v*(.27+.29*(window.N5Display?.roll?.()??Math.random())),g:560,
+      r:4.1+(window.N5Display?.roll?.()??Math.random())*5,ang:0,spin:0,mode:'puff',life,total:life,color:j%3?'#fff8ed':'#ffe8a1'})
     }
     break
    }
@@ -7564,7 +7712,7 @@ const jukebox={
   this.last[k]=tm;
   const v=p.val||1,pan=dual?(prefs.swap?.16:-.16):0;
   const a=(i,l,r=1,d=0)=>this.puff(i,l,r,d,pan);
-  const g=.93+Math.random()*.13;
+  const g=.93+(window.N5Display?.roll?.()??Math.random())*.13;
   switch(k){
    case 'click':a(6,.35,1.15);break;
    case 'leap':a(0,.65,g*1.04);break;
@@ -8555,14 +8703,14 @@ const TRIAL_SLOT='gggy.challenge.v1';
 let trialBook=[];
 function loadTrials(){
  try{
-  const list=JSON.parse(localStorage.getItem(TRIAL_SLOT));
+  const list=JSON.parse((window.N5Display?.store||localStorage).getItem(TRIAL_SLOT));
   if(Array.isArray(list))trialBook=list.slice(0,10).map(q=>q&&Number.isFinite(q.best)&&q.best>0?{best:q.best,safe:!!q.safe,team:!!q.team}:null)
  }catch{}
 }
 function finishTrial(){
  const {index,party}=run.trial,old=trialBook[index];
  trialBook[index]={best:Math.min(old?.best||1e8,run.time),safe:!run.stats.hurt||!!old?.safe,team:run.population===party||!!old?.team};
- try{localStorage.setItem(TRIAL_SLOT,JSON.stringify(trialBook))}catch{ui.local=false}
+ try{(window.N5Display?.store||localStorage).setItem(TRIAL_SLOT,JSON.stringify(trialBook))}catch{ui.local=false}
  transition('win')
 }
 
@@ -9379,16 +9527,16 @@ const LATER_REST=REST_SLOT+'.later';
 let postponed=null;
 function restoreRead(){
  try{
-  const later=JSON.parse(localStorage.getItem(LATER_REST));
+  const later=JSON.parse((window.N5Display?.store||localStorage).getItem(LATER_REST));
   if(validHeader(later))postponed=later
  }catch{}
  try{
-  const data=JSON.parse(localStorage.getItem(REST_SLOT));
+  const data=JSON.parse((window.N5Display?.store||localStorage).getItem(REST_SLOT));
   if(!validHeader(data)||data.id!==book.last)return;
   if(openAdventure(data.id))standby=data;
   else{
    postponed=data;
-   localStorage.setItem(LATER_REST,JSON.stringify(data))
+   (window.N5Display?.store||localStorage).setItem(LATER_REST,JSON.stringify(data))
   }
  }catch{ui.local=false}
 }
@@ -9396,14 +9544,14 @@ function restorePostponed(id){
  if(!postponed||postponed.id!==id||!openAdventure(id))return false;
  standby=postponed;postponed=null;
  try{
-  localStorage.setItem(REST_SLOT,JSON.stringify(standby));
-  localStorage.removeItem(LATER_REST)
+  (window.N5Display?.store||localStorage).setItem(REST_SLOT,JSON.stringify(standby));
+  (window.N5Display?.store||localStorage).removeItem(LATER_REST)
  }catch{ui.local=false}
  return true
 }
 function eraseRest(){
  standby=null;restAt=0;
- try{localStorage.removeItem(REST_SLOT)}catch{}
+ try{(window.N5Display?.store||localStorage).removeItem(REST_SLOT)}catch{}
 }
 function saveRest(force=false){
  if(!run||film||run.practice||run.trial||run.done||run.time<.42||!['play','pause'].includes(ui.mode))return;
@@ -9411,7 +9559,7 @@ function saveRest(force=false){
  restAt=run.time;
  try{
   const raw=packRun(run);standby=JSON.parse(raw);
-  localStorage.setItem(REST_SLOT,raw)
+  (window.N5Display?.store||localStorage).setItem(REST_SLOT,raw)
  }catch{ui.local=false}
 }
 function restCaption(){
@@ -9692,7 +9840,7 @@ const ui={mode:'title',friend:0,wave:-3,layer:'',since:0,selected:0,t:0,petTime:
 let run=null,lens=null,dust=null,lag=0,lastFrame=0,drawClock=0;
 function readLocal(){
  try{
-  const v=JSON.parse(localStorage.getItem(SAVE_SLOT));
+  const v=JSON.parse((window.N5Display?.store||localStorage).getItem(SAVE_SLOT));
   if(!v||v.version!==1||!v.book||!Array.isArray(v.book.levels))return;
   book.last=clamp(v.book.last|0,0,39);
   book.levels=book.levels.map((_,i)=>{
@@ -9704,7 +9852,7 @@ function readLocal(){
  }catch{ui.local=false}
 }
 function saveGame(){
- try{localStorage.setItem(SAVE_SLOT,JSON.stringify({version:1,book,prefs}))}
+ try{(window.N5Display?.store||localStorage).setItem(SAVE_SLOT,JSON.stringify({version:1,book,prefs}))}
  catch{ui.local=false}
 }
 function hasScores(){return !!standby||book.levels.some(a=>a?.clear)||book.last!==0}
